@@ -2,202 +2,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Development | AIDoctorV</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development | AIDoctorV</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+:root {
+    --bg: #07111f;
+    --panel: #101e31;
+    --blue: #258bff;
+    --light: #dce8f7;
+    --muted: #a8b8cc;
+}
 
-        body {
-            background: #020617;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        header {
-            padding: 25px 7%;
-            border-bottom: 1px solid #1e40af;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .logo {
-            color: #60a5fa;
-            font-size: 28px;
-            font-weight: bold;
-            text-decoration: none;
-        }
+body {
+    background: var(--bg);
+    color: white;
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
 
-        .hero {
-            text-align: center;
-            padding: 100px 7% 80px;
-        }
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #20334c;
+}
 
-        .hero h1 {
-            font-size: clamp(36px, 5vw, 58px);
-            margin-bottom: 25px;
-        }
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
 
-        .hero p {
-            max-width: 750px;
-            margin: auto;
-            color: #cbd5e1;
-            font-size: 20px;
-        }
+.logo span {
+    color: var(--blue);
+}
 
-        .section {
-            padding: 65px 7%;
-            text-align: center;
-        }
+header a {
+    color: var(--light);
+    text-decoration: none;
+}
 
-        .section h2 {
-            font-size: 34px;
-            margin-bottom: 20px;
-        }
+.back-link {
+    border: 1px solid #315174;
+    padding: 9px 17px;
+    border-radius: 25px;
+}
 
-        .section p {
-            max-width: 750px;
-            margin: auto;
-            color: #cbd5e1;
-        }
+.hero {
+    padding: 95px 7% 85px;
+    background:
+        radial-gradient(circle at 80% 20%, #123c69 0, transparent 38%),
+        linear-gradient(135deg, #07111f, #0b1b30);
+}
 
-        .examples {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
-            margin-top: 40px;
-        }
+.hero-content {
+    max-width: 850px;
+}
 
-        .example-card {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 12px;
-            padding: 30px 20px;
-        }
+.eyebrow {
+    color: #53a8ff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
 
-        .example-card h3 {
-            color: #60a5fa;
-            margin-bottom: 15px;
-        }
+h1 {
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.12;
+    margin: 20px 0;
+}
 
-        .contact {
-            text-align: center;
-            padding: 75px 7%;
-            background: #0f172a;
-        }
+h1 span {
+    color: #4ca5ff;
+}
 
-        .button {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 14px 28px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border: 1px solid white;
-            border-radius: 7px;
-            font-weight: bold;
-        }
+.hero p {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 680px;
+}
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #94a3b8;
-        }
+.hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 30px;
+}
 
-        @media (max-width: 800px) {
-            .examples {
-                grid-template-columns: 1fr;
-            }
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    background: var(--blue);
+    color: white;
+}
 
-            .hero {
-                padding: 70px 6%;
-            }
+.btn-outline {
+    background: transparent;
+    border: 1px solid #4779a9;
+}
 
-            .section {
-                padding: 50px 6%;
-            }
-        }
-    </style>
+.intro {
+    text-align: center;
+    padding: 75px 7% 35px;
+}
+
+.intro h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.intro p {
+    max-width: 720px;
+    margin: auto;
+    color: var(--muted);
+}
+
+.service-section {
+    padding: 65px 7%;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.service-grid.reverse .photo-side {
+    order: 2;
+}
+
+.service-grid.reverse .text-side {
+    order: 1;
+}
+
+.photo-side img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid #294665;
+    box-shadow: 0 20px 55px #0008;
+}
+
+.photo-caption {
+    color: #829bb8;
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.text-side h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 12px 0 18px;
+}
+
+.text-side p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.text-side ul {
+    list-style: none;
+    margin: 22px 0;
+}
+
+.text-side li {
+    color: var(--light);
+    margin: 10px 0;
+}
+
+.text-side li::before {
+    content: "✓";
+    color: #4ca5ff;
+    font-weight: bold;
+    margin-right: 11px;
+}
+
+.tag {
+    color: #58adff;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.diagram {
+    margin-top: 28px;
+    padding: 22px;
+    background: #0d1d30;
+    border: 1px solid #244365;
+    border-radius: 12px;
+}
+
+.diagram-title {
+    font-size: 14px;
+    color: #9fcaff;
+    margin-bottom: 16px;
+    font-weight: bold;
+}
+
+.diagram-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.diagram-box {
+    background: #142c47;
+    border: 1px solid #3979b5;
+    padding: 12px 15px;
+    border-radius: 8px;
+    text-align: center;
+    color: white;
+    font-size: 13px;
+    min-width: 105px;
+}
+
+.diagram-box small {
+    display: block;
+    color: #9db5ce;
+    font-size: 11px;
+}
+
+.arrow {
+    color: #55aaff;
+    font-size: 23px;
+}
+
+.feature-strip {
+    padding: 65px 7%;
+    background: #0b192b;
+    text-align: center;
+}
+
+.feature-strip h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.feature-strip p {
+    color: var(--muted);
+    max-width: 700px;
+    margin: auto;
+}
+
+.feature-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    max-width: 1100px;
+    margin: 35px auto 0;
+}
+
+.feature {
+    background: #11243a;
+    border: 1px solid #243e5b;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.feature h3 {
+    color: #65b2ff;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    font-size: 14px;
+}
+
+.cta {
+    padding: 85px 7%;
+    text-align: center;
+    background:
+        radial-gradient(circle at center, #123d69, transparent 65%),
+        #07111f;
+}
+
+.cta h2 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.cta p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+footer {
+    border-top: 1px solid #20334c;
+    padding: 25px 7%;
+    text-align: center;
+    color: #8296ad;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .hero {
+        padding: 70px 6%;
+    }
+
+    .service-section {
+        padding: 45px 6%;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .service-grid.reverse .photo-side,
+    .service-grid.reverse .text-side {
+        order: initial;
+    }
+
+    .photo-side img {
+        height: 280px;
+    }
+
+    .text-side h2 {
+        font-size: 29px;
+    }
+
+    .feature-list {
+        grid-template-columns: 1fr;
+    }
+
+    .diagram-flow {
+        flex-direction: column;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+
+    .intro h2 {
+        font-size: 28px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <a href="index.html" class="logo">AIDoctorV</a>
-    </header>
+<header>
+    <div class="logo">AI<span>Doctor</span>V</div>
+    <a class="back-link" href="index.html">← Back to Home</a>
+</header>
 
-    <section class="hero">
-        <h1>Web Development</h1>
-
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">AIDoctorV · Web Development</div>
+        <h1>Your Business Deserves a <span>Better Website.</span></h1>
         <p>
-            We build modern, professional websites
-            that help your business stand out online
-            and connect with more customers.
+            We create modern websites that help businesses look professional,
+            reach more customers and make it easier for people to contact them.
         </p>
-    </section>
-
-    <section class="section">
-        <h2>Websites Built for Your Business</h2>
-
-        <p>
-            Every business is different.
-            We create websites that match your business,
-            your services and your customers.
-        </p>
-    </section>
-
-    <section class="section">
-        <h2>What Can We Build?</h2>
-
-        <div class="examples">
-
-            <div class="example-card">
-                <h3>Business Websites</h3>
-                <p>
-                    Professional websites that introduce
-                    your business and show your services.
-                </p>
-            </div>
-
-            <div class="example-card">
-                <h3>Service Websites</h3>
-                <p>
-                    Websites that help customers understand
-                    your services and contact you.
-                </p>
-            </div>
-
-            <div class="example-card">
-                <h3>Online Stores</h3>
-                <p>
-                    Websites where customers can explore
-                    your products and shop online.
-                </p>
-            </div>
-
+        <div class="hero-links">
+            <a href="#business" class="btn">Explore Our Services</a>
+            <a href="mailto:aidoctorvp@gmail.com" class="btn btn-outline">Let's Talk</a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section class="contact">
-        <h2>Ready to Build Your Website?</h2>
+<section class="intro">
+    <h2>What Kind of Website Do You Need?</h2>
+    <p>
+        Every business is different. We build websites around what your
+        customers need and what helps your business work better.
+    </p>
+</section>
 
-        <p>
-            Tell us about your business.
-            Let's build a website that works for you.
-        </p>
+<!-- BUSINESS WEBSITES -->
+<section class="service-section" id="business">
+    <div class="service-grid">
+        <div class="photo-side">
+            <img
+                src="https://images.unsplash.com/photo-1774186184383-90fc06307e77?auto=format&fit=crop&w=1400&q=85"
+                alt="Modern professional office workspace"
+                loading="lazy">
+            <div class="photo-caption">Example of a modern professional business environment.</div>
+        </div>
 
-        <a href="mailto:aidoctorvp@gmail.com" class="button">
-            Get in Touch
-        </a>
-    </section>
+        <div class="text-side">
+            <div class="tag">01 · Your online presence</div>
+            <h2>Business Websites</h2>
+            <p>
+                A business website is your online introduction.
+                When someone searches for your company, they can see
+                what you do, where you are and how to contact you.
+            </p>
+            <p>
+                It helps your business look professional and gives
+                potential customers confidence before they call you.
+            </p>
 
-    <footer>
-        © 2026 AIDoctorV. All rights reserved.
-    </footer>
+            <ul>
+                <li>Professional home page</li>
+                <li>About your business and services</li>
+                <li>Photos and project gallery</li>
+                <li>Location, contact details and map</li>
+                <li>Mobile-friendly design</li>
+            </ul>
+
+            <div class="diagram">
+                <div class="diagram-title">How a business website works</div>
+                <div class="diagram-flow">
+                    <div class="diagram-box">Customer<small>Searches online</small></div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">Your Website<small>Sees your business</small></div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">Contact<small>Calls or emails you</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE WEBSITES -->
+<section class="service-section" id="services">
+    <div class="service-grid reverse">
+        <div class="photo-side">
+            <img
+                src="https://images.unsplash.com/photo-1764727291644-5dcb0b1a0375?auto=format&fit=crop&w=1400&q=85"
+                alt="Modern clinic reception area"
+                loading="lazy">
+            <div class="photo-caption">Example of a professional healthcare reception space.</div>
+        </div>
+
+        <div class="text-side">
+            <div class="tag">02 · Make it easy for customers</div>
+            <h2>Service Websites</h2>
+            <p>
+                A service website does more than introduce your business.
+                It helps customers understand your services and take the
+                next step without having to call for every small detail.
+            </p>
+            <p>
+                For example, a clinic can receive appointment requests.
+                A repair shop can collect information about a vehicle.
+                A contractor can receive a request for a quote.
+            </p>
+
+            <ul>
+                <li>Appointment request forms</li>
+                <li>Service descriptions and prices</li>
+                <li>Quote and estimate requests</li>
+                <li>Photo galleries and customer reviews</li>
+                <li>Contact forms and business information</li>
+            </ul>
+
+            <div class="diagram">
+                <div class="diagram-title">Example: Requesting a service online</div>
+                <div class="diagram-flow">
+                    <div class="diagram-box">Customer<small>Visits website</small></div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">Form<small>Enters details</small></div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">Your Business<small>Receives request</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ONLINE STORES -->
+<section class="service-section" id="stores">
+    <div class="service-grid">
+        <div class="photo-side">
+            <img
+                src="https://images.unsplash.com/photo-1758522484797-49f88e04809c?auto=format&fit=crop&w=1400&q=85"
+                alt="Customer shopping online with a smartphone"
+                loading="lazy">
+            <div class="photo-caption">Online shopping from a phone or computer.</div>
+        </div>
+
+        <div class="text-side">
+            <div class="tag">03 · Sell online</div>
+            <h2>Online Stores</h2>
+            <p>
+                An online store allows customers to browse your products,
+                choose what they want and place orders through your website.
+            </p>
+            <p>
+                Customers can shop from home, at any time, using a phone
+                or computer. Your business can receive orders even when
+                your physical location is closed.
+            </p>
+
+            <ul>
+                <li>Product catalogues and photographs</li>
+                <li>Product descriptions and prices</li>
+                <li>Shopping cart</li>
+                <li>Online payment options</li>
+                <li>Order confirmation and customer information</li>
+            </ul>
+
+            <div class="diagram">
+                <div class="diagram-title">How an online order works</div>
+                <div class="diagram-flow">
+                    <div class="diagram-box">Products<small>Customer browses</small></div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">Shopping Cart<small>Selects items</small></div>
+                    <div class="arrow">→</div>
+                    <div class="diagram-box">Checkout<small>Pays and orders</small></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-strip">
+    <h2>Every Website Should Work on Every Device</h2>
+    <p>
+        Your customers may use a phone, tablet or computer.
+        We build websites that adapt to different screen sizes.
+    </p>
+
+    <div class="feature-list">
+        <div class="feature">
+            <h3>Mobile</h3>
+            <p>Easy to read and use on smartphones.</p>
+        </div>
+        <div class="feature">
+            <h3>Desktop</h3>
+            <p>A clean and professional computer experience.</p>
+        </div>
+        <div class="feature">
+            <h3>Tablet</h3>
+            <p>A flexible layout for different screen sizes.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="eyebrow">Let's build something useful</div>
+    <h2>Ready to Build Your Website?</h2>
+    <p>
+        Tell us about your business and what you need.
+        We will help you find the right solution.
+    </p>
+    <a class="btn" href="mailto:aidoctorvp@gmail.com">Get in Touch</a>
+</section>
+
+<footer>
+    © 2026 AIDoctorV · AI Automation & Web Development
+</footer>
 
 </body>
 </html>
