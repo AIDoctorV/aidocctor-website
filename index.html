@@ -5,14 +5,202 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AIDoctorV | AI & Automation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #263248;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #60a5fa;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #60a5fa;
+        }
+
+        .hero p {
+            color: #aab8cc;
+            font-size: 19px;
+            margin-bottom: 30px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #3b82f6;
+        }
+
+        .services {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 34px;
+            margin-bottom: 40px;
+        }
+
+        .service-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: #151f32;
+            padding: 35px 25px;
+            border: 1px solid #263248;
+            border-radius: 12px;
+        }
+
+        .service-card h3 {
+            color: #60a5fa;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #aab8cc;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #263248;
+            color: #8190a5;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .service-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Welcome to AIDoctorV</h1>
+    <header>
+        <div class="logo">AIDoctorV</div>
 
-    <h2>AI Automation & Web Development</h2>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <p>We help businesses work smarter with technology.</p>
+    <section class="hero" id="home">
+        <h1>Build Smarter with <span>AI</span></h1>
+
+        <p>
+            We help businesses grow with modern websites,
+            intelligent automation and AI solutions.
+        </p>
+
+        <a href="#services" class="button">Explore Our Services</a>
+    </section>
+
+    <section class="services" id="services">
+        <h2>What We Do</h2>
+
+        <div class="service-container">
+
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <p>
+                    Modern, professional and responsive
+                    websites for your business.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>Business Automation</h3>
+                <p>
+                    Automate repetitive tasks and
+                    simplify your daily operations.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <h3>AI Solutions</h3>
+                <p>
+                    Intelligent tools and AI assistants
+                    to improve business productivity.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p>© 2026 AIDoctorV. All rights reserved.</p>
+        <p>AI Automation & Web Development</p>
+    </footer>
 
 </body>
 </html>
