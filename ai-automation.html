@@ -1,0 +1,674 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Automation | AIDoctorV</title>
+
+<style>
+:root {
+    --blue: #147de8;
+    --dark: #07111f;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #07111f;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #081525;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #278bff;
+}
+
+.back-link {
+    display: inline-block;
+    background: var(--blue);
+    color: white;
+    border: 1px solid white;
+    padding: 9px 17px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 105px 7% 95px;
+    background:
+        radial-gradient(circle at 80% 20%, #123c69 0, transparent 38%),
+        linear-gradient(135deg, #07111f, #0b1b30);
+}
+
+#tech-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+}
+
+.eyebrow {
+    color: white;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+    color: white;
+}
+
+.hero p {
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 680px;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: bold;
+    background: var(--blue);
+    color: white;
+    border: 1px solid white;
+    margin: 5px;
+}
+
+.btn-outline {
+    background: var(--blue);
+    border: 1px solid white;
+    color: white;
+}
+
+/* INTRO */
+
+.intro {
+    padding: 85px 7% 35px;
+    text-align: center;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.intro h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.intro p {
+    color: white;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* SERVICE SECTIONS */
+
+.service-section {
+    padding: 75px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    border-bottom: 1px solid #18324e;
+}
+
+.service-section.reverse .image-side {
+    order: 2;
+}
+
+.image-side img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid #315174;
+}
+
+.text-side h2 {
+    font-size: 32px;
+    margin-bottom: 22px;
+    color: white;
+}
+
+.text-side p {
+    color: white;
+    line-height: 1.8;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.text-side ul {
+    padding-left: 20px;
+}
+
+.text-side li {
+    color: white;
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+/* DIAGRAMS */
+
+.diagram {
+    margin-top: 28px;
+    padding: 22px;
+    background: #0c1d31;
+    border: 1px solid #28517b;
+    border-radius: 14px;
+}
+
+.diagram-title {
+    color: white;
+    font-weight: bold;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.diagram-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.diagram-box {
+    background: #12365a;
+    border: 1px solid #278bff;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    flex: 1;
+    min-width: 105px;
+    font-size: 14px;
+}
+
+.diagram-arrow {
+    color: #4da3ff;
+    font-size: 24px;
+}
+
+/* BENEFITS */
+
+.benefits {
+    padding: 85px 7%;
+    text-align: center;
+    background: #091728;
+}
+
+.benefits h2 {
+    font-size: 35px;
+    margin-bottom: 18px;
+    color: white;
+}
+
+.benefits > p {
+    color: white;
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.benefit {
+    background: #0e2138;
+    border: 1px solid #24476a;
+    border-radius: 13px;
+    padding: 28px 22px;
+}
+
+.benefit h3 {
+    color: white;
+    margin-bottom: 14px;
+}
+
+.benefit p {
+    color: white;
+    line-height: 1.7;
+}
+
+/* PROCESS */
+
+.process {
+    padding: 85px 7%;
+    text-align: center;
+}
+
+.process h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.process > p {
+    color: white;
+    line-height: 1.8;
+    margin-bottom: 38px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.process-step {
+    padding: 25px 15px;
+    border: 1px solid #28517b;
+    background: #0c1d31;
+    border-radius: 12px;
+}
+
+.process-step .number {
+    font-size: 30px;
+    color: #4da3ff;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.process-step h3 {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.process-step p {
+    color: white;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    position: relative;
+    overflow: hidden;
+    padding: 85px 7%;
+    text-align: center;
+    background:
+        radial-gradient(circle at center, #123d69, transparent 65%),
+        #07111f;
+}
+
+#cta-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cta > *:not(#cta-background) {
+    position: relative;
+    z-index: 1;
+}
+
+.cta h2 {
+    font-size: 38px;
+    color: white;
+    margin-bottom: 18px;
+}
+
+.cta p {
+    color: white;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 7%;
+    text-align: center;
+    background: #06101c;
+    color: white;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .service-section {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .service-section.reverse .image-side {
+        order: 0;
+    }
+
+    .image-side img {
+        height: 300px;
+    }
+
+    .benefit-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 550px) {
+    nav {
+        padding: 18px 5%;
+    }
+
+    .hero {
+        padding: 75px 6%;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .intro,
+    .service-section,
+    .benefits,
+    .process,
+    .cta {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .benefit-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .diagram-flow {
+        flex-direction: column;
+    }
+
+    .diagram-box {
+        width: 100%;
+    }
+
+    .diagram-arrow {
+        transform: rotate(90deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">AI<span>Doctor</span>V</div>
+    <a class="back-link" href="index.html">← Back to Home</a>
+</nav>
+
+<section class="hero">
+    <canvas id="tech-background"></canvas>
+
+    <div class="hero-content">
+        <div class="eyebrow">AIDoctorV · AI Automation</div>
+
+        <h1>Let AI Handle the Repetitive Work. You Focus on Growing Your Business.</h1>
+
+        <p>
+            We help businesses automate everyday tasks, connect their tools
+            and build smarter workflows. Less manual work. More time for what matters.
+        </p>
+
+        <a href="#services" class="btn">Explore Our Services</a>
+        <a href="mailto:aidoctorvp@gmail.com" class="btn btn-outline">Let's Talk</a>
+    </div>
+</section>
+
+<section class="intro" id="services">
+    <h2>Work Smarter. Not Harder.</h2>
+    <p>
+        Many businesses spend hours on tasks that could be handled automatically.
+        We help connect your applications and create practical AI-powered systems
+        that make everyday work easier.
+    </p>
+</section>
+
+<section class="service-section">
+    <div class="image-side">
+        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1000&q=85"
+             alt="Business team working together">
+    </div>
+
+    <div class="text-side">
+        <h2>Business Process Automation</h2>
+        <p>
+            Repetitive tasks can take valuable time away from running your business.
+            Automation helps handle routine work in the background.
+        </p>
+        <ul>
+            <li>Automatically organize incoming requests.</li>
+            <li>Send confirmations and follow-up messages.</li>
+            <li>Move information between business applications.</li>
+            <li>Generate reports and notifications.</li>
+        </ul>
+
+        <div class="diagram">
+            <div class="diagram-title">How Automation Works</div>
+            <div class="diagram-flow">
+                <div class="diagram-box">Customer Request</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">Automatic Processing</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">Completed Task</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-section reverse">
+    <div class="image-side">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=85"
+             alt="Artificial intelligence technology">
+    </div>
+
+    <div class="text-side">
+        <h2>AI-Powered Workflows</h2>
+        <p>
+            AI can help understand information, organize messages and support
+            decisions. We connect AI with the tools your business already uses.
+        </p>
+        <ul>
+            <li>Read and classify incoming emails.</li>
+            <li>Extract important information from documents.</li>
+            <li>Prepare summaries and structured reports.</li>
+            <li>Route requests to the right person or department.</li>
+        </ul>
+
+        <div class="diagram">
+            <div class="diagram-title">An AI-Powered Workflow</div>
+            <div class="diagram-flow">
+                <div class="diagram-box">Email or Document</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">AI Understands</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">Organized Result</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="service-section">
+    <div class="image-side">
+        <img src="https://images.unsplash.com/photo-1531746790731-6c087fecd65a?auto=format&fit=crop&w=1000&q=85"
+             alt="AI virtual assistant concept">
+    </div>
+
+    <div class="text-side">
+        <h2>AI Agents & Virtual Assistants</h2>
+        <p>
+            AI agents can help with specific business tasks by following instructions,
+            using connected tools and working with information.
+        </p>
+        <ul>
+            <li>Answer common customer questions.</li>
+            <li>Help organize appointments and inquiries.</li>
+            <li>Find information in approved business documents.</li>
+            <li>Assist employees with routine processes.</li>
+        </ul>
+
+        <div class="diagram">
+            <div class="diagram-title">How an AI Assistant Helps</div>
+            <div class="diagram-flow">
+                <div class="diagram-box">Customer Question</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">AI Assistant</div>
+                <div class="diagram-arrow">→</div>
+                <div class="diagram-box">Helpful Response</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="benefits">
+    <h2>What Can Automation Improve?</h2>
+    <p>
+        Practical solutions designed around the way your business works.
+    </p>
+
+    <div class="benefit-grid">
+        <div class="benefit">
+            <h3>Save Time</h3>
+            <p>Reduce repetitive manual tasks and give your team more time for important work.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Reduce Errors</h3>
+            <p>Use consistent workflows to reduce manual copying and missed information.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Connect Tools</h3>
+            <p>Help your applications share information without unnecessary manual steps.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Improve Service</h3>
+            <p>Respond to common requests faster and keep customers informed.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Stay Organized</h3>
+            <p>Keep business information moving to the right place.</p>
+        </div>
+
+        <div class="benefit">
+            <h3>Grow Efficiently</h3>
+            <p>Build processes that can support more work as your business grows.</p>
+        </div>
+    </div>
+</section>
+
+<section class="process">
+    <h2>How We Build Your Automation</h2>
+    <p>
+        Every solution starts with understanding the task and finding a practical way to improve it.
+    </p>
+
+    <div class="process-grid">
+        <div class="process-step">
+            <div class="number">01</div>
+            <h3>Understand</h3>
+            <p>We learn how your current process works and where time is being lost.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="number">02</div>
+            <h3>Design</h3>
+            <p>We plan a simple workflow around your business needs.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="number">03</div>
+            <h3>Build</h3>
+            <p>We connect the necessary applications and configure the automation.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="number">04</div>
+            <h3>Test & Improve</h3>
+            <p>We test the workflow and improve it based on real results.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <canvas id="cta-background"></canvas>
+
+    <div class="eyebrow">Let's make work easier</div>
+
+    <h2>Ready to Automate Your Business?</h2>
+
+    <p>
+        Tell us about your business and the tasks you want to improve.
+        We will help you find the right solution.
+    </p>
+
+    <a class="btn" href="mailto:aidoctorvp@gmail.com">Get in Touch</a>
+</section>
+
+<footer>
+    © 2026 AIDoctorV · AI Automation & Web Development
+</footer>
+
+</body>
+</html>
+```
