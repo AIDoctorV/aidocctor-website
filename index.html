@@ -410,11 +410,11 @@
         let width;
         let height;
 
-        const mouse = {
-            x: null,
-            y: null,
-            radius: 150
-        };
+    const mouse = {
+    x: null,
+    y: null,
+    radius: 220
+};
 
         function resizeCanvas() {
             width = window.innerWidth;
@@ -489,7 +489,21 @@ function drawParticles() {
             const distance = Math.sqrt(dx * dx + dy * dy);
 
             if (distance < 190) {
-                const opacity = 0.42 * (1 - distance / 190);
+                let opacity = 0.42 * (1 - distance / 190);
+
+if (mouse.x !== null && mouse.y !== null) {
+    const midX = (p.x + other.x) / 2;
+    const midY = (p.y + other.y) / 2;
+
+    const mouseDistance = Math.hypot(
+        midX - mouse.x,
+        midY - mouse.y
+    );
+
+    if (mouseDistance < mouse.radius) {
+        opacity = Math.min(opacity * 2.2, 0.9);
+    }
+}
 
                 ctx.beginPath();
 ctx.moveTo(p.x, p.y);
