@@ -319,11 +319,28 @@ h1 span {
 }
 
 .cta {
+    position: relative;
+    overflow: hidden;
     padding: 85px 7%;
     text-align: center;
     background:
         radial-gradient(circle at center, #123d69, transparent 65%),
         #07111f;
+}
+
+#cta-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cta > *:not(#cta-background) {
+    position: relative;
+    z-index: 1;
 }
 
 .cta h2 {
@@ -608,6 +625,7 @@ footer {
 </section>
 
 <section class="cta">
+    <canvas id="cta-background"></canvas>
     <div class="eyebrow">Let's build something useful</div>
 
     <h2>Ready to Build Your Website?</h2>
@@ -787,6 +805,161 @@ window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
 drawParticles();
 </script>
+<script>
+const cta = document.querySelector(".cta");
+const ctaCanvas = document.getElementById("cta-background");
+const ctaCtx = ctaCanvas.getContext("2d");
 
+let ctaParticles = [];
+let ctaWidth;
+let ctaHeight;
+
+const ctaMouse = {
+    x: null,
+    y: null,
+    radius: 220
+};
+
+function resizeCtaCanvas() {
+    ctaWidth = cta.clientWidth;
+    ctaHeight = cta.clientHeight;
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    ctaCanvas.width = ctaWidth * pixelRatio;
+    ctaCanvas.height = ctaHeight * pixelRatio;
+
+    ctaCtx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    ctaParticles = [];
+
+    const numberOfParticles = Math.min(
+        Math.floor((ctaWidth * ctaHeight) / 8000),
+        180
+    );
+
+    for (let i = 0; i < numberOfParticles; i++) {
+        ctaParticles.push({
+            x: Math.random() * ctaWidth,
+            y: Math.random() * ctaHeight,
+            vx: (Math.random() - 0.5) * 1.46,
+            vy: (Math.random() - 0.5) * 1.46,
+            radius: Math.random() * 2 + 1
+        });
+    }
+}
+
+function drawCtaParticles() {
+    ctaCtx.clearRect(0, 0, ctaWidth, ctaHeight);
+
+    for (let i = 0; i < ctaParticles.length; i++) {
+        const p = ctaParticles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > ctaWidth) p.vx *= -1;
+        if (p.y < 0 || p.y > ctaHeight) p.vy *= -1;
+
+        if (ctaMouse.x !== null && ctaMouse.y !== null) {
+            const dx = p.x - ctaMouse.x;
+            const dy = p.y - ctaMouse.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance < ctaMouse.radius && distance > 0) {
+                p.x += dx / distance * 0.7;
+                p.y += dy / distance * 0.7;
+            }
+        }
+    }
+
+    for (let i = 0; i < ctaParticles.length; i++) {
+        const p = ctaParticles[i];
+
+        for (let j = i + 1; j < ctaParticles.length; j++) {
+            const other = ctaParticles[j];
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance < 190) {
+                let opacity = 0.42 * (1 - distance / 190);
+
+                if (ctaMouse.x !== null && ctaMouse.y !== null) {
+                    const midX = (p.x + other.x) / 2;
+                    const midY = (p.y + other.y) / 2;
+
+                    const mouseDistance = Math.hypot(
+                        midX - ctaMouse.x,
+                        midY - ctaMouse.y
+                    );
+
+                    if (mouseDistance < ctaMouse.radius) {
+                        opacity = Math.min(opacity * 2.2, 0.9);
+                    }
+                }
+
+                ctaCtx.beginPath();
+                ctaCtx.moveTo(p.x, p.y);
+                ctaCtx.lineTo(other.x, other.y);
+                ctaCtx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
+                ctaCtx.lineWidth = 1.4;
+                ctaCtx.shadowBlur = 7;
+                ctaCtx.shadowColor = "rgba(37, 138, 255, 0.7)";
+                ctaCtx.stroke();
+                ctaCtx.shadowBlur = 0;
+            }
+        }
+    }
+
+    if (ctaMouse.x !== null && ctaMouse.y !== null) {
+        const glow = ctaCtx.createRadialGradient(
+            ctaMouse.x, ctaMouse.y, 0,
+            ctaMouse.x, ctaMouse.y, 90
+        );
+
+        glow.addColorStop(0, "rgba(37, 138, 255, 0.16)");
+        glow.addColorStop(0.45, "rgba(37, 138, 255, 0.07)");
+        glow.addColorStop(1, "rgba(37, 138, 255, 0)");
+
+        ctaCtx.beginPath();
+        ctaCtx.arc(ctaMouse.x, ctaMouse.y, 90, 0, Math.PI * 2);
+        ctaCtx.fillStyle = glow;
+        ctaCtx.fill();
+    }
+
+    for (let i = 0; i < ctaParticles.length; i++) {
+        const p = ctaParticles[i];
+
+        ctaCtx.beginPath();
+        ctaCtx.arc(p.x, p.y, p.radius * 1.5, 0, Math.PI * 2);
+        ctaCtx.fillStyle = "rgba(130, 195, 255, 1)";
+        ctaCtx.shadowBlur = 18;
+        ctaCtx.shadowColor = "#168bff";
+        ctaCtx.fill();
+        ctaCtx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(drawCtaParticles);
+}
+
+cta.addEventListener("pointermove", function(event) {
+    const rect = cta.getBoundingClientRect();
+
+    ctaMouse.x = event.clientX - rect.left;
+    ctaMouse.y = event.clientY - rect.top;
+});
+
+cta.addEventListener("pointerleave", function() {
+    ctaMouse.x = null;
+    ctaMouse.y = null;
+});
+
+window.addEventListener("resize", resizeCtaCanvas);
+
+resizeCtaCanvas();
+drawCtaParticles();
+</script>
 </body>
 </html>
