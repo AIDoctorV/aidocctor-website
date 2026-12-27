@@ -211,12 +211,16 @@
         }
 
         @media (max-width: 800px)
-       .hero p {
+    .hero p {
     white-space: normal;
+    transform: none;
+    width: 100%;
+    text-align: center;
 } {
             .service-container {
-                grid-template-columns: 1fr;
-            }
+    grid-template-columns: 1fr;
+    width: 100%;
+}
 
             .hero {
                 padding: 110px 6% 100px;
@@ -230,8 +234,11 @@
 }
 
             nav {
-                gap: 22px;
-            }
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+}
         }
 
         
