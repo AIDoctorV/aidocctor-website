@@ -433,9 +433,9 @@
             particles = [];
 
             const numberOfParticles = Math.min(
-                Math.floor((width * height) / 11000),
-                140
-            );
+    Math.floor((width * height) / 8000),
+    180
+);
 
             for (let i = 0; i < numberOfParticles; i++) {
                 particles.push({
@@ -488,14 +488,18 @@ function drawParticles() {
                 const opacity = 0.42 * (1 - distance / 190);
 
                 ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(other.x, other.y);
+ctx.moveTo(p.x, p.y);
+ctx.lineTo(other.x, other.y);
 
-                ctx.strokeStyle =
-                    `rgba(37, 120, 255, ${opacity})`;
+ctx.strokeStyle =
+    `rgba(55, 145, 255, ${opacity})`;
 
-                ctx.lineWidth = 1.2;
-                ctx.stroke();
+ctx.lineWidth = 1.4;
+ctx.shadowBlur = 7;
+ctx.shadowColor = "rgba(37, 138, 255, 0.7)";
+ctx.stroke();
+
+ctx.shadowBlur = 0;
             }
         }
     }
@@ -504,14 +508,14 @@ function drawParticles() {
     for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius * 1.4, 0, Math.PI * 2);
+       ctx.beginPath();
+ctx.arc(p.x, p.y, p.radius * 1.5, 0, Math.PI * 2);
 
-        ctx.fillStyle = "rgba(80, 160, 255, 0.95)";
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = "#258aff";
-        ctx.fill();
-        ctx.shadowBlur = 0;
+ctx.fillStyle = "rgba(130, 195, 255, 1)";
+ctx.shadowBlur = 18;
+ctx.shadowColor = "#168bff";
+ctx.fill();
+ctx.shadowBlur = 0;
     }
 
     requestAnimationFrame(drawParticles);
