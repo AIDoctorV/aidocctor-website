@@ -448,57 +448,75 @@
             }
         }
 
-        function drawParticles() {
-            ctx.clearRect(0, 0, width, height);
+        
+function drawParticles() {
+    ctx.clearRect(0, 0, width, height);
 
-            for (let i = 0; i < particles.length; i++) {
-                const p = particles[i];
+    for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
 
-                p.x += p.vx;
-                p.y += p.vy;
+        p.x += p.vx;
+        p.y += p.vy;
 
-                if (p.x < 0 || p.x > width) p.vx *= -1;
-                if (p.y < 0 || p.y > height) p.vy *= -1;
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                if (mouse.x !== null && mouse.y !== null) {
-                    const dx = p.x - mouse.x;
-                    const dy = p.y - mouse.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
+        if (mouse.x !== null && mouse.y !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
 
-                    if (distance < mouse.radius) {
-                        p.x += dx / distance * 0.4;
-                        p.y += dy / distance * 0.4;
-                    }
-                }
+            if (distance < mouse.radius && distance > 0) {
+                p.x += dx / distance * 0.7;
+                p.y += dy / distance * 0.7;
+            }
+        }
+    }
+
+    // Dibujar conexiones entre partículas
+    for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        for (let j = i + 1; j < particles.length; j++) {
+            const other = particles[j];
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 190) {
+                const opacity = 0.42 * (1 - distance / 190);
 
                 ctx.beginPath();
-                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-                ctx.fillStyle = "rgba(96, 165, 250, 0.8)";
-                ctx.fill();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(other.x, other.y);
 
-                for (let j = i + 1; j < particles.length; j++) {
-                    const other = particles[j];
+                ctx.strokeStyle =
+                    `rgba(37, 120, 255, ${opacity})`;
 
-                    const dx = p.x - other.x;
-                    const dy = p.y - other.y;
-                    const distance = Math.sqrt(dx * dx + dy * dy);
-
-                    if (distance < 145) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(other.x, other.y);
-
-                        ctx.strokeStyle =
-                            `rgba(59, 130, 246, ${0.22 * (1 - distance / 145)})`;
-
-                        ctx.lineWidth = 1;
-                        ctx.stroke();
-                    }
-                }
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
             }
-
-            requestAnimationFrame(drawParticles);
         }
+    }
+
+    // Dibujar puntos luminosos
+    for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius * 1.4, 0, Math.PI * 2);
+
+        ctx.fillStyle = "rgba(80, 160, 255, 0.95)";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#258aff";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(drawParticles);
+}
+
 
         window.addEventListener("resize", resizeCanvas);
 
