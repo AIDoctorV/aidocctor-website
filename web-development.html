@@ -62,10 +62,28 @@ header a {
 }
 
 .hero {
+    position: relative;
+    overflow: hidden;
     padding: 95px 7% 85px;
     background:
         radial-gradient(circle at 80% 20%, #123c69 0, transparent 38%),
         linear-gradient(135deg, #07111f, #0b1b30);
+}
+
+#tech-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
 }
 
 .hero-content {
@@ -377,6 +395,7 @@ footer {
 </header>
 
 <section class="hero">
+    <canvas id="tech-background"></canvas>
     <div class="hero-content">
         <div class="eyebrow">AIDoctorV · Web Development</div>
         <h1>Your Business Deserves a <span>Better Website.</span></h1>
@@ -595,6 +614,172 @@ footer {
 <footer>
     © 2026 AIDoctorV · AI Automation & Web Development
 </footer>
+
+<script>
+const hero = document.querySelector(".hero");
+const canvas = document.getElementById("tech-background");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+let width;
+let height;
+
+const mouse = {
+    x: null,
+    y: null,
+    radius: 220
+};
+
+function resizeCanvas() {
+    width = hero.clientWidth;
+    height = hero.clientHeight;
+
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = width * pixelRatio;
+    canvas.height = height * pixelRatio;
+
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    createParticles();
+}
+
+function createParticles() {
+    particles = [];
+
+    const numberOfParticles = Math.min(
+        Math.floor((width * height) / 8000),
+        180
+    );
+
+    const speed = width > 800 ? 2.5 : 1;
+
+    for (let i = 0; i < numberOfParticles; i++) {
+        particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * 0.585 * speed,
+            vy: (Math.random() - 0.5) * 0.585 * speed,
+            radius: Math.random() * 2 + 1
+        });
+    }
+}
+
+function drawParticles() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        if (mouse.x !== null && mouse.y !== null) {
+            const dx = p.x - mouse.x;
+            const dy = p.y - mouse.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < mouse.radius && distance > 0) {
+                p.x += dx / distance * 0.7;
+                p.y += dy / distance * 0.7;
+            }
+        }
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        for (let j = i + 1; j < particles.length; j++) {
+            const other = particles[j];
+
+            const dx = p.x - other.x;
+            const dy = p.y - other.y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 190) {
+                let opacity = 0.42 * (1 - distance / 190);
+
+                if (mouse.x !== null && mouse.y !== null) {
+                    const midX = (p.x + other.x) / 2;
+                    const midY = (p.y + other.y) / 2;
+
+                    const mouseDistance = Math.hypot(
+                        midX - mouse.x,
+                        midY - mouse.y
+                    );
+
+                    if (mouseDistance < mouse.radius) {
+                        opacity = Math.min(opacity * 2.2, 0.9);
+                    }
+                }
+
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(other.x, other.y);
+
+                ctx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
+                ctx.lineWidth = 1.4;
+                ctx.shadowBlur = 7;
+                ctx.shadowColor = "rgba(37, 138, 255, 0.7)";
+                ctx.stroke();
+
+                ctx.shadowBlur = 0;
+            }
+        }
+    }
+
+    if (mouse.x !== null && mouse.y !== null) {
+        const glow = ctx.createRadialGradient(
+            mouse.x, mouse.y, 0,
+            mouse.x, mouse.y, 90
+        );
+
+        glow.addColorStop(0, "rgba(37, 138, 255, 0.16)");
+        glow.addColorStop(0.45, "rgba(37, 138, 255, 0.07)");
+        glow.addColorStop(1, "rgba(37, 138, 255, 0)");
+
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius * 1.5, 0, Math.PI * 2);
+
+        ctx.fillStyle = "rgba(130, 195, 255, 1)";
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = "#168bff";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(drawParticles);
+}
+
+hero.addEventListener("pointermove", function(event) {
+    const rect = hero.getBoundingClientRect();
+
+    mouse.x = event.clientX - rect.left;
+    mouse.y = event.clientY - rect.top;
+});
+
+hero.addEventListener("pointerleave", function() {
+    mouse.x = null;
+    mouse.y = null;
+});
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+drawParticles();
+</script>
 
 </body>
 </html>
