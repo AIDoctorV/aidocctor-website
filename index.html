@@ -93,13 +93,21 @@
             text-shadow: 0 0 35px rgba(37, 99, 235, 0.4);
         }
 
-        .hero p {
-            max-width: 1250px;
-            margin: 0 auto 42px;
-            color: #d0d9e8;
-            font-size: clamp(22px, 3vw, 38px);
-            line-height: 1.45;
-        }
+        .hero p  {
+    max-width: none;
+    margin: 0 auto 42px;
+    color: #e0edff;
+    font-size: clamp(16px, 1.55vw, 24px);
+    font-weight: 800;
+    line-height: 1.5;
+    white-space: nowrap;
+    letter-spacing: -0.4px;
+    text-shadow:
+        0 1px 0 #8abaff,
+        0 2px 0 #477bbd,
+        0 4px 8px rgba(37, 99, 235, 0.65),
+        0 0 20px rgba(37, 99, 235, 0.35);
+}
 
         .button {
             display: inline-block;
@@ -201,7 +209,10 @@
             font-size: 14px;
         }
 
-        @media (max-width: 800px) {
+        @media (max-width: 800px)
+       .hero p {
+    white-space: normal;
+} {
             .service-container {
                 grid-template-columns: 1fr;
             }
