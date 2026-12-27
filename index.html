@@ -521,7 +521,22 @@ ctx.shadowBlur = 0;
             }
         }
     }
+// Halo azul alrededor del cursor
+if (mouse.x !== null && mouse.y !== null) {
+    const glow = ctx.createRadialGradient(
+        mouse.x, mouse.y, 0,
+        mouse.x, mouse.y, 90
+    );
 
+    glow.addColorStop(0, "rgba(37, 138, 255, 0.16)");
+    glow.addColorStop(0.45, "rgba(37, 138, 255, 0.07)");
+    glow.addColorStop(1, "rgba(37, 138, 255, 0)");
+
+    ctx.beginPath();
+    ctx.arc(mouse.x, mouse.y, 90, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+}
     // Dibujar puntos luminosos
     for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
