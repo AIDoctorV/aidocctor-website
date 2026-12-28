@@ -755,8 +755,8 @@ footer {
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
                 if (distance < mouse.radius && distance > 0) {
-                    p.x += dx / distance * 0.7;
-                    p.y += dy / distance * 0.7;
+                    p.x += dx / distance * 0.15;
+                    p.y += dy / distance * 0.15;
                 }
             }
         }
