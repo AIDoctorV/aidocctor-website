@@ -747,37 +747,30 @@ footer {
                 const dy = p.y - other.y;
                 const distance = Math.sqrt(dx * dx + dy * dy);
 
-                if (distance < 230) {
-                    const opacity = 0.22 * (1 - distance / 150);
+              if (distance < 230) {
+    let opacity = 0.22 * (1 - distance / 230);
 
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(other.x, other.y);
-                    ctx.strokeStyle = `rgba(35, 120, 255, ${opacity})`;
-                    ctx.lineWidth = 1;
-                    ctx.stroke();
-                }
-            }
+    if (mouse.x !== null) {
+        const mouseDistance1 = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        const mouseDistance2 = Math.hypot(other.x - mouse.x, other.y - mouse.y);
 
-            if (mouse.x !== null) {
-                const dx = p.x - mouse.x;
-                const dy = p.y - mouse.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
+        if (mouseDistance1 < 190 || mouseDistance2 < 190) {
+            opacity = Math.min(opacity + 0.65, 1);
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = "rgba(40, 130, 255, 1)";
+        }
+    }
 
-                if (distance < 260) {
-                    const opacity = 0.42 * (1 - distance / 190);
+    ctx.beginPath();
+    ctx.moveTo(p.x, p.y);
+    ctx.lineTo(other.x, other.y);
+    ctx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+}
 
-                    ctx.beginPath();
-                    ctx.moveTo(p.x, p.y);
-                    ctx.lineTo(mouse.x, mouse.y);
-                    ctx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
-                    ctx.lineWidth = 1.4;
-                    ctx.shadowBlur = 7;
-                    ctx.shadowColor = "rgba(40, 130, 255, 0.8)";
-                    ctx.stroke();
-                    ctx.shadowBlur = 0;
-                }
-            }
+          
         });
 
         requestAnimationFrame(drawParticles);
@@ -835,7 +828,7 @@ footer {
                 y: Math.random() * ctaHeight,
                 vx: (Math.random() - 0.5) * 0.7,
                 vy: (Math.random() - 0.5) * 0.7,
-                radius: Math.random() * 1.5 + 1
+               radius: Math.random() * 2.25 + 1.5
             });
         }
     }
@@ -869,7 +862,7 @@ footer {
                     ctaCtx.moveTo(p.x, p.y);
                     ctaCtx.lineTo(other.x, other.y);
                     ctaCtx.strokeStyle = `rgba(35, 120, 255, ${opacity})`;
-                    ctaCtx.lineWidth = 1;
+                    ctaCtx.lineWidth = 1.5;
                     ctaCtx.stroke();
                 }
             }
@@ -886,7 +879,7 @@ footer {
                     ctaCtx.moveTo(p.x, p.y);
                     ctaCtx.lineTo(ctaMouse.x, ctaMouse.y);
                     ctaCtx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
-                    ctaCtx.lineWidth = 1.4;
+                    ctactx.lineWidth = 2.1;
                     ctaCtx.shadowBlur = 7;
                     ctaCtx.shadowColor = "rgba(40, 130, 255, 0.8)";
                     ctaCtx.stroke();
