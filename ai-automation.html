@@ -794,10 +794,14 @@ footer {
     drawParticles();
 })();
 </script>
-    <script>
+  
+<script>
 (function () {
     const cta = document.querySelector(".cta");
     const ctaCanvas = document.getElementById("cta-background");
+
+    if (!cta || !ctaCanvas) return;
+
     const ctaCtx = ctaCanvas.getContext("2d");
 
     let ctaParticles = [];
@@ -823,36 +827,69 @@ footer {
 
         ctaParticles = [];
 
-       for (let j = i + 1; j < ctaParticles.length; j++) {
-    const other = ctaParticles[j];
-
-    const dx = p.x - other.x;
-    const dy = p.y - other.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-
-    if (distance < 230) {
-        let opacity = 0.22 * (1 - distance / 230);
-
-        if (ctaMouse.x !== null) {
-            const mouseDistance1 = Math.hypot(p.x - ctaMouse.x, p.y - ctaMouse.y);
-            const mouseDistance2 = Math.hypot(other.x - ctaMouse.x, other.y - ctaMouse.y);
-
-            if (mouseDistance1 < 190 || mouseDistance2 < 190) {
-                opacity = Math.min(opacity + 0.65, 1);
-                ctaCtx.shadowBlur = 12;
-                ctaCtx.shadowColor = "rgba(40, 130, 255, 1)";
-            }
+        for (let i = 0; i < count; i++) {
+            ctaParticles.push({
+                x: Math.random() * ctaWidth,
+                y: Math.random() * ctaHeight,
+                vx: (Math.random() - 0.5) * 0.5,
+                vy: (Math.random() - 0.5) * 0.5,
+                radius: Math.random() * 2.25 + 1.5
+            });
         }
-
-        ctaCtx.beginPath();
-        ctaCtx.moveTo(p.x, p.y);
-        ctaCtx.lineTo(other.x, other.y);
-        ctaCtx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
-        ctaCtx.lineWidth = 1.5;
-        ctaCtx.stroke();
-        ctaCtx.shadowBlur = 0;
     }
-}
+
+    function drawCtaParticles() {
+        ctaCtx.clearRect(0, 0, ctaWidth, ctaHeight);
+
+        ctaParticles.forEach((p, i) => {
+            p.x += p.vx;
+            p.y += p.vy;
+
+            if (p.x < 0 || p.x > ctaWidth) p.vx *= -1;
+            if (p.y < 0 || p.y > ctaHeight) p.vy *= -1;
+
+            ctaCtx.beginPath();
+            ctaCtx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctaCtx.fillStyle = "rgba(70, 155, 255, 0.85)";
+            ctaCtx.fill();
+
+            for (let j = i + 1; j < ctaParticles.length; j++) {
+                const other = ctaParticles[j];
+
+                const dx = p.x - other.x;
+                const dy = p.y - other.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 230) {
+                    let opacity = 0.22 * (1 - distance / 230);
+
+                    if (ctaMouse.x !== null) {
+                        const mouseDistance1 = Math.hypot(
+                            p.x - ctaMouse.x,
+                            p.y - ctaMouse.y
+                        );
+
+                        const mouseDistance2 = Math.hypot(
+                            other.x - ctaMouse.x,
+                            other.y - ctaMouse.y
+                        );
+
+                        if (mouseDistance1 < 190 || mouseDistance2 < 190) {
+                            opacity = Math.min(opacity + 0.65, 1);
+                            ctaCtx.shadowBlur = 12;
+                            ctaCtx.shadowColor = "rgba(40, 130, 255, 1)";
+                        }
+                    }
+
+                    ctaCtx.beginPath();
+                    ctaCtx.moveTo(p.x, p.y);
+                    ctaCtx.lineTo(other.x, other.y);
+                    ctaCtx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
+                    ctaCtx.lineWidth = 1.5;
+                    ctaCtx.stroke();
+                    ctaCtx.shadowBlur = 0;
+                }
+            }
         });
 
         requestAnimationFrame(drawCtaParticles);
@@ -875,6 +912,7 @@ footer {
     drawCtaParticles();
 })();
 </script>
+
 </body>
 </html>
 ```
