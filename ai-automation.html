@@ -955,16 +955,17 @@ footer {
         requestAnimationFrame(drawCtaParticles);
     }
 
-    cta.addEventListener("mousemove", function (e) {
-        const rect = cta.getBoundingClientRect();
-        ctaMouse.x = e.clientX - rect.left;
-        ctaMouse.y = e.clientY - rect.top;
-    });
+    cta.addEventListener("pointermove", function(event) {
+    const rect = cta.getBoundingClientRect();
 
-    cta.addEventListener("mouseleave", function () {
-        ctaMouse.x = null;
-        ctaMouse.y = null;
-    });
+    ctaMouse.x = event.clientX - rect.left;
+    ctaMouse.y = event.clientY - rect.top;
+});
+
+cta.addEventListener("pointerleave", function() {
+    ctaMouse.x = null;
+    ctaMouse.y = null;
+});
 
     window.addEventListener("resize", resizeCtaCanvas);
 
