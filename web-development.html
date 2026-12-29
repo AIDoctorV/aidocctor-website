@@ -648,7 +648,7 @@ const ctx = canvas.getContext("2d");
 let particles = [];
 let width;
 let height;
-
+let animationFrameId = null;
 const mouse = {
     x: null,
     y: null,
@@ -785,7 +785,7 @@ function drawParticles() {
         ctx.shadowBlur = 0;
     }
 
-    requestAnimationFrame(drawParticles);
+    animationFrameId = requestAnimationFrame(drawParticles);
 }
 
 hero.addEventListener("pointermove", function(event) {
@@ -799,7 +799,20 @@ hero.addEventListener("pointerleave", function() {
     mouse.x = null;
     mouse.y = null;
 });
+const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            if (animationFrameId === null) {
+                drawParticles();
+            }
+        } else {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+        }
+    });
+}, { threshold: 0 });
 
+heroObserver.observe(hero);
 window.addEventListener("resize", resizeCanvas);
 
 resizeCanvas();
@@ -813,7 +826,7 @@ const ctaCtx = ctaCanvas.getContext("2d");
 let ctaParticles = [];
 let ctaWidth;
 let ctaHeight;
-
+let ctaAnimationFrameId = null;
 const ctaMouse = {
     x: null,
     y: null,
@@ -941,7 +954,7 @@ function drawCtaParticles() {
         ctaCtx.shadowBlur = 0;
     }
 
-    requestAnimationFrame(drawCtaParticles);
+    ctaAnimationFrameId = requestAnimationFrame(drawCtaParticles);
 }
 
 cta.addEventListener("pointermove", function(event) {
@@ -955,7 +968,20 @@ cta.addEventListener("pointerleave", function() {
     ctaMouse.x = null;
     ctaMouse.y = null;
 });
+const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            if (ctaAnimationFrameId === null) {
+                drawCtaParticles();
+            }
+        } else {
+            cancelAnimationFrame(ctaAnimationFrameId);
+            ctaAnimationFrameId = null;
+        }
+    });
+}, { threshold: 0 });
 
+ctaObserver.observe(cta);
 window.addEventListener("resize", resizeCtaCanvas);
 
 resizeCtaCanvas();
