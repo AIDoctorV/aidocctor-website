@@ -695,7 +695,7 @@ footer {
     let particles = [];
     let width;
     let height;
-
+let animationFrameId = null;
     const mouse = {
         x: null,
         y: null,
@@ -720,9 +720,9 @@ footer {
         particles = [];
 
         const numberOfParticles = Math.min(
-            Math.floor((width * height) / 11000),
-            120
-        );
+    Math.floor((width * height) / 25000),
+    55
+);
 
         const speed = width > 800 ? 2.5 : 1;
 
@@ -732,7 +732,7 @@ footer {
                 y: Math.random() * height,
                 vx: (Math.random() - 0.5) * 0.585 * speed,
                 vy: (Math.random() - 0.5) * 0.585 * speed,
-                radius: Math.random() * 2.25 + 1.5
+                radius: Math.random() * 2.5 + 2
             });
         }
     }
@@ -793,8 +793,8 @@ footer {
                     ctx.lineTo(other.x, other.y);
 
                     ctx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
-                    ctx.lineWidth = 1.4;
-                    ctx.shadowBlur = 7;
+                    ctx.lineWidth = 2;
+                    ctx.shadowBlur = 4;
                     ctx.shadowColor = "rgba(37, 138, 255, 0.7)";
                     ctx.stroke();
 
@@ -826,13 +826,13 @@ footer {
             ctx.arc(p.x, p.y, p.radius * 1.5, 0, Math.PI * 2);
 
             ctx.fillStyle = "rgba(130, 195, 255, 1)";
-            ctx.shadowBlur = 18;
+            ctx.shadowBlur = 10;
             ctx.shadowColor = "#168bff";
             ctx.fill();
             ctx.shadowBlur = 0;
         }
 
-        requestAnimationFrame(drawParticles);
+        animationFrameId = requestAnimationFrame(drawParticles);
     }
 
     hero.addEventListener("pointermove", function(event) {
@@ -846,7 +846,20 @@ footer {
         mouse.x = null;
         mouse.y = null;
     });
+const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            if (animationFrameId === null) {
+                drawParticles();
+            }
+        } else {
+            cancelAnimationFrame(animationFrameId);
+            animationFrameId = null;
+        }
+    });
+}, { threshold: 0 });
 
+heroObserver.observe(hero);
     window.addEventListener("resize", resizeCanvas);
 
     resizeCanvas();
@@ -868,7 +881,7 @@ footer {
     let ctaParticles = [];
     let ctaWidth;
     let ctaHeight;
-
+let ctaAnimationFrameId = null;
     const ctaMouse = {
         x: null,
         y: null,
@@ -889,9 +902,9 @@ footer {
         ctaParticles = [];
 
         const numberOfParticles = Math.min(
-            Math.floor((ctaWidth * ctaHeight) / 11000),
-            120
-        );
+    Math.floor((ctaWidth * ctaHeight) / 25000),
+    55
+);
 
         for (let i = 0; i < numberOfParticles; i++) {
             ctaParticles.push({
@@ -899,7 +912,7 @@ footer {
                 y: Math.random() * ctaHeight,
                 vx: (Math.random() - 0.5) * 0.585,
                 vy: (Math.random() - 0.5) * 0.585,
-                radius: Math.random() * 2.25 + 1.5
+                radius: Math.random() * 2.5 + 2
             });
         }
     }
@@ -960,8 +973,8 @@ footer {
                     ctaCtx.lineTo(other.x, other.y);
 
                     ctaCtx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
-                    ctaCtx.lineWidth = 1.4;
-                    ctaCtx.shadowBlur = 7;
+                    ctaCtx.lineWidth = 2;
+                    ctaCtx.shadowBlur = 4;
                     ctaCtx.shadowColor = "rgba(37, 138, 255, 0.7)";
                     ctaCtx.stroke();
 
@@ -993,13 +1006,13 @@ footer {
             ctaCtx.arc(p.x, p.y, p.radius * 1.5, 0, Math.PI * 2);
 
             ctaCtx.fillStyle = "rgba(130, 195, 255, 1)";
-            ctaCtx.shadowBlur = 18;
+            ctaCtx.shadowBlur = 10;
             ctaCtx.shadowColor = "#168bff";
             ctaCtx.fill();
             ctaCtx.shadowBlur = 0;
         }
 
-        requestAnimationFrame(drawCtaParticles);
+        ctaAnimationFrameId = requestAnimationFrame(drawCtaParticles);
     }
 
     cta.addEventListener("pointermove", function(event) {
@@ -1013,7 +1026,20 @@ footer {
         ctaMouse.x = null;
         ctaMouse.y = null;
     });
+const ctaObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            if (ctaAnimationFrameId === null) {
+                drawCtaParticles();
+            }
+        } else {
+            cancelAnimationFrame(ctaAnimationFrameId);
+            ctaAnimationFrameId = null;
+        }
+    });
+}, { threshold: 0 });
 
+ctaObserver.observe(cta);
     window.addEventListener("resize", resizeCtaCanvas);
 
     resizeCtaCanvas();
