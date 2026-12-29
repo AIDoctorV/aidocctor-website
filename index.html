@@ -74,7 +74,24 @@
         nav a:hover {
             color: #60a5fa;
         }
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 
+.language-selector button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 27px;
+    line-height: 36px;
+    cursor: pointer;
+    overflow: hidden;
+}
         .hero {
             position: relative;
             z-index: 1;
@@ -335,78 +352,83 @@
         <div class="logo">AIDoctorV</div>
 
         <nav>
-            <a href="#home">Home</a>
-            <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#services" data-i18n="navServices">Services</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
         </nav>
+        <div class="language-selector">
+    <button onclick="changeLanguage('en')">🇬🇧</button>
+    <button onclick="changeLanguage('es')">🇪🇸</button>
+    <button onclick="changeLanguage('ru')">🇷🇺</button>
+</div>
     </header>
 
     <main>
         <section class="hero" id="home">
-            <h1>
-                Build Smarter <span>with AI</span>
-            </h1>
+            <h1 data-i18n="heroTitle">
+    Build Smarter <span>with AI</span>
+</h1>
 
-            <p>
-                We help businesses grow with modern websites,
-                intelligent automation and AI solutions.
-            </p>
+            <p data-i18n="heroText">
+    We help businesses grow with modern websites,
+    intelligent automation and AI solutions.
+</p>
 
-            <a href="#services" class="button">Explore Our Services</a>
+            <a href="#services" class="button" data-i18n="heroButton">Explore Our Services</a>
         </section>
 
         <section class="services" id="services">
-            <h2>What We Do</h2>
+           <h2 data-i18n="servicesTitle">What We Do</h2>
 
-            <p class="section-intro">
-                Technology that helps your business move forward.
-            </p>
+            <p class="section-intro" data-i18n="servicesIntro">
+    Technology that helps your business move forward.
+</p>
 
             <div class="service-container">
 
                 <div class="service-card">
     <a href="web-development.html" style="text-decoration: none; color: inherit;">
-        <h3>Web Development</h3>
-        <p>
-            Modern, professional websites designed
-            to build your online presence and attract customers.
-        </p>
+        <h3 data-i18n="webTitle">Web Development</h3>
+        <p data-i18n="webDescription">
+    Modern, professional websites designed
+    to build your online presence and attract customers.
+</p>
     </a>
 </div>
 
                <a href="ai-automation.html" class="service-card">
-    <h3>AI Automation</h3>
-    <p>
-        Intelligent workflows that reduce repetitive tasks,
-        save time, lower business costs and improve efficiency.
-    </p>
+    <h3 data-i18n="automationTitle">AI Automation</h3>
+    <p data-i18n="automationDescription">
+    Intelligent workflows that reduce repetitive tasks,
+    save time, lower business costs and improve efficiency.
+</p>
 </a>
 
                <a href="ai-solutions.html" class="service-card">
-    <h3>AI Solutions</h3>
-    <p>
-        AI assistants that help your team and support your daily business operations.
-    </p>
+    <h3 data-i18n="solutionsTitle">AI Solutions</h3>
+    <p data-i18n="solutionsDescription">
+    AI assistants that help your team and support your daily business operations.
+</p>
 </a>
 
             </div>
         </section>
 
         <section class="contact" id="contact">
-            <h2>Ready to Build Something Smarter?</h2>
+            <h2 data-i18n="contactTitle">Ready to Build Something Smarter?</h2>
 
-            <p>
-                We help your business save time, reduce costs and work more efficiently.
-            </p>
+           <p data-i18n="contactText">
+    We help your business save time, reduce costs and work more efficiently.
+</p>
 
-            <a href="mailto:aidoctorvp@gmail.com" class="button">
-                Get in Touch
-            </a>
+            <a href="mailto:aidoctorvp@gmail.com" class="button" data-i18n="contactButton">
+    Get in Touch
+</a>
         </section>
     </main>
 
     <footer>
-        © 2026 AIDoctorV. All rights reserved.
+       <span data-i18n="footerText">© 2026 AIDoctorV. All rights reserved.</span>
     </footer>
 
     <script>
@@ -579,6 +601,87 @@ ctx.shadowBlur = 0;
         resizeCanvas();
         drawParticles();
     </script>
+<script>
+const translations = {
+    en: {
+        heroTitle: 'Build Smarter <span>with AI</span>',
+        heroText: 'We help businesses grow with modern websites, intelligent automation and AI solutions.',
+        heroButton: 'Explore Our Services',
+        servicesTitle: 'What We Do',
+        servicesIntro: 'Technology that helps your business move forward.',
+        webTitle: 'Web Development',
+        webDescription: 'Modern, professional websites designed to build your online presence and attract customers.',
+        automationTitle: 'AI Automation',
+        automationDescription: 'Intelligent workflows that reduce repetitive tasks, save time, lower business costs and improve efficiency.',
+        solutionsTitle: 'AI Solutions',
+        solutionsDescription: 'AI assistants that help your team and support your daily business operations.',
+        contactTitle: 'Ready to Build Something Smarter?',
+        contactText: 'We help your business save time, reduce costs and work more efficiently.',
+        contactButton: 'Get in Touch',
+        navHome: 'Home',
+        navServices: 'Services',
+        navContact: 'Contact',
+        footerText: '© 2026 AIDoctorV. All rights reserved.'
+    },
 
+    es: {
+        heroTitle: 'Construye un Negocio <span>Más Inteligente con IA</span>',
+        heroText: 'Ayudamos a las empresas a crecer con sitios web modernos, automatización inteligente y soluciones de IA.',
+        heroButton: 'Explora Nuestros Servicios',
+        servicesTitle: 'Lo Que Hacemos',
+        servicesIntro: 'Tecnología que ayuda a tu negocio a avanzar.',
+        webTitle: 'Desarrollo Web',
+        webDescription: 'Sitios web modernos y profesionales diseñados para fortalecer tu presencia online y atraer clientes.',
+        automationTitle: 'Automatización con IA',
+        automationDescription: 'Flujos de trabajo inteligentes que reducen las tareas repetitivas, ahorran tiempo, disminuyen costes y mejoran la eficiencia.',
+        solutionsTitle: 'Soluciones de IA',
+        solutionsDescription: 'Asistentes de IA que ayudan a tu equipo y apoyan las operaciones diarias de tu negocio.',
+        contactTitle: '¿Listo para Construir Algo Más Inteligente?',
+        contactText: 'Ayudamos a tu negocio a ahorrar tiempo, reducir costes y trabajar de manera más eficiente.',
+        contactButton: 'Contáctanos',
+        navHome: 'Inicio',
+        navServices: 'Servicios',
+        navContact: 'Contacto',
+        footerText: '© 2026 AIDoctorV. Todos los derechos reservados.'
+    },
+
+    ru: {
+        heroTitle: 'Развивайте бизнес <span>умнее с помощью ИИ</span>',
+        heroText: 'Мы помогаем компаниям расти с помощью современных веб-сайтов, интеллектуальной автоматизации и решений на основе ИИ.',
+        heroButton: 'Наши услуги',
+        servicesTitle: 'Чем мы занимаемся',
+        servicesIntro: 'Технологии, которые помогают вашему бизнесу развиваться.',
+        webTitle: 'Веб-разработка',
+        webDescription: 'Современные профессиональные веб-сайты для развития вашего присутствия в интернете и привлечения клиентов.',
+        automationTitle: 'Автоматизация с ИИ',
+        automationDescription: 'Интеллектуальные процессы, которые сокращают повторяющиеся задачи, экономят время, снижают расходы и повышают эффективность.',
+        solutionsTitle: 'Решения на основе ИИ',
+        solutionsDescription: 'ИИ-ассистенты, которые помогают вашей команде и поддерживают повседневную работу бизнеса.',
+        contactTitle: 'Готовы сделать свой бизнес умнее?',
+        contactText: 'Мы помогаем вашему бизнесу экономить время, сокращать расходы и работать эффективнее.',
+        contactButton: 'Связаться с нами',
+        navHome: 'Главная',
+        navServices: 'Услуги',
+        navContact: 'Контакты',
+        footerText: '© 2026 AIDoctorV. Все права защищены.'
+    }
+};
+
+function changeLanguage(lang) {
+    if (!translations[lang]) return;
+
+    localStorage.setItem('siteLanguage', lang);
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+        const key = element.getAttribute('data-i18n');
+        element.innerHTML = translations[lang][key];
+    });
+}
+
+const savedLanguage = localStorage.getItem('siteLanguage') || 'en';
+changeLanguage(savedLanguage);
+</script>
+</script>
 </body>
 </html>
