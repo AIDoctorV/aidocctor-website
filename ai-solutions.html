@@ -1199,23 +1199,11 @@ if (!isVisible) return;
 
             });
 
-            ctx.shadowBlur = 0;
+           ctx.shadowBlur = 0;
 
-           animationFrame = requestAnimationFrame(function animate(time) {
+animationFrame = requestAnimationFrame(draw);
 
-    if (!draw.lastTime || time - draw.lastTime >= 33) {
-
-        draw.lastTime = time;
-        draw();
-
-    } else {
-
-        animationFrame = requestAnimationFrame(animate);
-
-    }
-
-});
-
+}
 
         section.addEventListener("pointermove", function (event) {
 
