@@ -444,8 +444,8 @@
             particles = [];
 
             const numberOfParticles = Math.min(
-    Math.floor((width * height) / 8000),
-    180
+    Math.floor((width * height) / 25000),
+    55
 );
             const speed = width > 800 ? 2.5 : 1;
             for (let i = 0; i < numberOfParticles; i++) {
@@ -454,7 +454,7 @@
                     y: Math.random() * height,
                     vx: (Math.random() - 0.5) * 0.585 * speed,
                     vy: (Math.random() - 0.5) * 0.585 * speed,
-                    radius: Math.random() * 2 + 1
+                    radius: Math.random() * 2.5 + 2
                 });
             }
         }
@@ -519,8 +519,8 @@ ctx.lineTo(other.x, other.y);
 ctx.strokeStyle =
     `rgba(55, 145, 255, ${opacity})`;
 
-ctx.lineWidth = 1.4;
-ctx.shadowBlur = 7;
+ctx.lineWidth = 2;
+ctx.shadowBlur = 4;
 ctx.shadowColor = "rgba(37, 138, 255, 0.7)";
 ctx.stroke();
 
@@ -552,7 +552,7 @@ if (mouse.x !== null && mouse.y !== null) {
 ctx.arc(p.x, p.y, p.radius * 1.5, 0, Math.PI * 2);
 
 ctx.fillStyle = "rgba(130, 195, 255, 1)";
-ctx.shadowBlur = 18;
+ctx.shadowBlur = 10;
 ctx.shadowColor = "#168bff";
 ctx.fill();
 ctx.shadowBlur = 0;
