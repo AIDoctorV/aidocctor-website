@@ -1069,7 +1069,7 @@ let isVisible = false;
                 particles.push({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    radius: Math.random() * 2.25 + 1.5,
+                    radius: Math.random() * 2.5 + 2,
                     dx: (Math.random() - 0.5) * 0.585 * speed,
                     dy: (Math.random() - 0.5) * 0.585 * speed
                 });
@@ -1143,7 +1143,7 @@ if (!isVisible) return;
                         ctx.lineTo(other.x, other.y);
 
                         ctx.strokeStyle = `rgba(55, 145, 255, ${opacity})`;
-                        ctx.lineWidth = 1.4;
+                        ctx.lineWidth = 2;
                         ctx.shadowBlur = 4;
                         ctx.shadowColor = "rgba(37, 138, 255, 0.7)";
                         ctx.stroke();
