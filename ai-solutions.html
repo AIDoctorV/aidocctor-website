@@ -1035,7 +1035,7 @@ nav {
         let width = 0;
         let height = 0;
         let animationFrame;
-
+let isVisible = false;
         const mouse = {
             x: null,
             y: null
@@ -1079,7 +1079,7 @@ nav {
         }
 
         function draw() {
-
+if (!isVisible) return;
             ctx.clearRect(0, 0, width, height);
 
             particles.forEach((p) => {
@@ -1225,9 +1225,31 @@ nav {
 
         resizeCanvas();
 
-        draw();
+const observer = new IntersectionObserver((entries) => {
 
-        window.addEventListener("resize", resizeCanvas);
+    entries.forEach((entry) => {
+
+        if (entry.isIntersecting) {
+
+            if (!isVisible) {
+                isVisible = true;
+                draw();
+            }
+
+        } else {
+
+            isVisible = false;
+            cancelAnimationFrame(animationFrame);
+
+        }
+
+    });
+
+}, { threshold: 0 });
+
+observer.observe(section);
+
+window.addEventListener("resize", resizeCanvas);
 
     }
 
