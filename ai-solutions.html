@@ -1201,14 +1201,20 @@ if (!isVisible) return;
 
             ctx.shadowBlur = 0;
 
-            animationFrame = requestAnimationFrame((time) => {
+           animationFrame = requestAnimationFrame(function animate(time) {
 
     if (!draw.lastTime || time - draw.lastTime >= 33) {
 
         draw.lastTime = time;
         draw();
 
+    } else {
+
+        animationFrame = requestAnimationFrame(animate);
+
     }
+
+});
 
 
         section.addEventListener("pointermove", function (event) {
