@@ -1201,9 +1201,14 @@ if (!isVisible) return;
 
             ctx.shadowBlur = 0;
 
-            animationFrame = requestAnimationFrame(draw);
+            animationFrame = requestAnimationFrame((time) => {
 
-        }
+    if (!draw.lastTime || time - draw.lastTime >= 33) {
+
+        draw.lastTime = time;
+        draw();
+
+    }
 
 
         section.addEventListener("pointermove", function (event) {
@@ -1254,9 +1259,9 @@ window.addEventListener("resize", resizeCanvas);
     }
 
 
-    //createTechBackground(".hero", "tech-background");
+    createTechBackground(".hero", "tech-background");
 
-    //createTechBackground(".cta-section", "cta-background");
+    createTechBackground(".cta-section", "cta-background");
 
 })();
 
