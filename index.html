@@ -352,6 +352,22 @@ width: 100%;
                 transition-duration: 0.01ms !important;
             }
         }
+        #doctorv-container {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 130px;
+    z-index: 9999;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+#doctorv-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 12px rgba(20, 125, 232, 0.5));
+}
     </style>
 </head>
 
@@ -738,5 +754,8 @@ const savedLanguage = localStorage.getItem('siteLanguage') || 'en';
 changeLanguage(savedLanguage);
 </script>
 </script>
+    <div id="doctorv-container">
+    <img src="doctorv-transparent.png" alt="DoctorV">
+</div>
 </body>
 </html>
