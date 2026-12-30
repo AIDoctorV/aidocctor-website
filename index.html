@@ -368,6 +368,28 @@ width: 100%;
     height: auto;
     filter: drop-shadow(0 0 12px rgba(20, 125, 232, 0.5));
 }
+        #doctorv-bubble {
+    position: absolute;
+    bottom: 100%;
+    right: 50%;
+    transform: translateX(50%);
+    margin-bottom: 12px;
+    background: white;
+    color: #e32636;
+    padding: 12px 18px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+#doctorv-bubble.show {
+    opacity: 1;
+}
     </style>
 </head>
 
@@ -755,6 +777,7 @@ changeLanguage(savedLanguage);
 </script>
 </script>
     <div id="doctorv-container">
+    <div id="doctorv-bubble"></div>
     <img src="doctorv-transparent.png" alt="DoctorV">
 </div>
     <script>
@@ -784,6 +807,29 @@ function moveDoctorV() {
 }
 
 moveDoctorV();
+  const bubble = document.getElementById("doctorv-bubble");
+
+const doctorVMessages = [
+    "Need help?",
+    "I'm here!",
+    "Ask me anything!"
+];
+
+let messageIndex = 0;
+
+function showDoctorVMessage() {
+    bubble.textContent = doctorVMessages[messageIndex];
+    bubble.classList.add("show");
+
+    messageIndex = (messageIndex + 1) % doctorVMessages.length;
+
+    setTimeout(() => {
+        bubble.classList.remove("show");
+    }, 3500);
+}
+
+showDoctorVMessage();
+setInterval(showDoctorVMessage, 6000);      
 </script>
 </body>
 </html>
