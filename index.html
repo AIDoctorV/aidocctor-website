@@ -757,5 +757,33 @@ changeLanguage(savedLanguage);
     <div id="doctorv-container">
     <img src="doctorv-transparent.png" alt="DoctorV">
 </div>
+    <script>
+const doctorV = document.getElementById("doctorv-container");
+
+let x = 25;
+let y = 25;
+let dx = 0.35;
+let dy = 0.25;
+
+function moveDoctorV() {
+    const maxX = window.innerWidth - doctorV.offsetWidth;
+    const maxY = window.innerHeight - doctorV.offsetHeight;
+
+    x += dx;
+    y += dy;
+
+    if (x >= maxX || x <= 0) dx *= -1;
+    if (y >= maxY || y <= 0) dy *= -1;
+
+    doctorV.style.left = x + "px";
+    doctorV.style.top = y + "px";
+    doctorV.style.right = "auto";
+    doctorV.style.bottom = "auto";
+
+    requestAnimationFrame(moveDoctorV);
+}
+
+moveDoctorV();
+</script>
 </body>
 </html>
