@@ -835,19 +835,33 @@ function moveDoctorV() {
 moveDoctorV();
   const bubble = document.getElementById("doctorv-bubble");
 
-const doctorVMessages = [
-    "Need help?",
-    "I'm here!",
-    "Ask me anything!"
-];
+const doctorVMessages = {
+    en: [
+        "Need help?",
+        "I'm here!",
+        "Ask me anything!"
+    ],
+    es: [
+        "¿Necesitas ayuda?",
+        "¡Estoy aquí!",
+        "¡Pregúntame!"
+    ],
+    ru: [
+        "Нужна помощь?",
+        "Я здесь!",
+        "Спрашивайте!"
+    ]
+};
 
 let messageIndex = 0;
 
 function showDoctorVMessage() {
-    bubble.textContent = doctorVMessages[messageIndex];
+    const currentLanguage = localStorage.getItem("siteLanguage") || "en";
+const messages = doctorVMessages[currentLanguage] || doctorVMessages.en;
+bubble.textContent = messages[messageIndex];
     bubble.classList.add("show");
 
-    messageIndex = (messageIndex + 1) % doctorVMessages.length;
+    messageIndex = (messageIndex + 1) % messages.length;
 
     setTimeout(() => {
         bubble.classList.remove("show");
