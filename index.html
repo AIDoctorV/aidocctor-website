@@ -392,6 +392,19 @@ width: 100%;
     height: auto;
     filter: drop-shadow(0 0 12px rgba(20, 125, 232, 0.5));
 }
+        #doctorv-intro-video {
+    display: none;
+    width: 100%;
+    height: auto;
+}
+
+#doctorv-container.active img {
+    display: none;
+}
+
+#doctorv-container.active #doctorv-intro-video {
+    display: block;
+}
         #doctorv-bubble {
     position: absolute;
     bottom: 100%;
@@ -829,9 +842,10 @@ changeLanguage(savedLanguage);
     <div id="doctorv-overlay"></div>
     <div id="doctorv-container">
     <div id="doctorv-bubble"></div>
-    <video autoplay muted loop playsinline>
+        <video id="doctorv-intro-video" muted playsinline>
     <source src="HeyGen Video_original-nobg.webm" type="video/webm">
 </video>
+    <img src="doctorv-transparent.png" alt="DoctorV">
 </div>
     <script>
 const doctorV = document.getElementById("doctorv-container");
@@ -873,6 +887,7 @@ moveDoctorV();
     doctorV.style.bottom = "";
 
     doctorV.classList.add("active");
+            document.getElementById("doctorv-intro-video").play();
     document.getElementById("doctorv-overlay").classList.add("active");
 
     bubble.classList.remove("show");
