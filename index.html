@@ -405,6 +405,33 @@ width: 100%;
 #doctorv-container.active #doctorv-intro-video {
     display: block;
 }
+        #doctorv-welcome {
+    display: none;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 20px;
+    text-shadow: 0 0 15px rgba(37, 99, 235, 0.8);
+}
+
+#doctorv-welcome span {
+    color: #60a5fa;
+}
+        #doctorv-container.active #doctorv-welcome {
+    display: block;
+    position: absolute;
+    left: calc(100% + 30px);
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    background: rgba(5, 20, 45, 0.95);
+    border: 2px solid #168bff;
+    border-radius: 15px;
+    padding: 22px;
+    box-shadow: 0 0 25px rgba(22, 139, 255, 0.5);
+}
         #doctorv-bubble {
     position: absolute;
     bottom: 100%;
@@ -848,6 +875,11 @@ changeLanguage(savedLanguage);
         <video id="doctorv-intro-video" muted playsinline>
     <source src="HeyGen Video_original-nobg.webm" type="video/webm">
 </video>
+        <div id="doctorv-welcome">
+    My name is <span>DoctorV</span>.<br>
+    I listen and obey.<br>
+    How can I help you?
+</div>
     <img src="doctorv-transparent.png" alt="DoctorV">
 </div>
     <script>
