@@ -469,34 +469,40 @@ footer {
 
 <nav>
     <div class="logo">AI<span>Doctor</span>V</div>
-    <a class="back-link" href="index.html">← Back to Home</a>
+    <a class="back-link" href="index.html" data-i18n="backHome">
+    ← Back to Home
+</a>
 </nav>
 
 <section class="hero">
     <canvas id="tech-background"></canvas>
 
     <div class="hero-content">
-        <div class="eyebrow">AIDoctorV · AI Automation</div>
+        <div class="eyebrow" data-i18n="eyebrow">
+    AIDoctorV · AI Automation
+</div>
 
-        <h1>Let AI Handle the Repetitive Work. You Focus on Growing Your Business.</h1>
+<h1 data-i18n="heroTitle">
+    Let AI Handle the Repetitive Work. You Focus on Growing Your Business.
+</h1>
 
-        <p>
-            We help businesses automate everyday tasks, connect their tools
-            and build smarter workflows. Less manual work. More time for what matters.
-        </p>
+<p data-i18n="heroText">
+    We help businesses automate everyday tasks, connect their tools
+    and build smarter workflows. Less manual work. More time for what matters.
+</p>
 
-        <a href="#services" class="btn">Explore Our Services</a>
-        <a href="mailto:aidoctorvp@gmail.com" class="btn btn-outline">Let's Talk</a>
+<a href="#services" class="btn" data-i18n="heroButton">Explore Our Services</a>
+<a href="mailto:aidoctorvp@gmail.com" class="btn btn-outline" data-i18n="talkButton">Let's Talk</a>
     </div>
 </section>
 
 <section class="intro" id="services">
-    <h2>Work Smarter. Not Harder.</h2>
-    <p>
-        Many businesses spend hours on tasks that could be handled automatically.
-        We help connect your applications and create practical AI-powered systems
-        that make everyday work easier.
-    </p>
+   <h2 data-i18n="introTitle">Work Smarter. Not Harder.</h2>
+<p data-i18n="introText">
+    Many businesses spend hours on tasks that could be handled automatically.
+    We help connect your applications and create practical AI-powered systems
+    that make everyday work easier.
+</p>
 </section>
 
 <section class="service-section">
@@ -506,26 +512,26 @@ footer {
     </div>
 
     <div class="text-side">
-        <h2>Business Process Automation</h2>
-        <p>
-            Repetitive tasks can take valuable time away from running your business.
-            Automation helps handle routine work in the background.
-        </p>
+        <h2 data-i18n="processTitle">Business Process Automation</h2>
+        <p data-i18n="processText">
+    Repetitive tasks can take valuable time away from running your business.
+    Automation helps handle routine work in the background.
+</p>
         <ul>
-            <li>Automatically organize incoming requests.</li>
-            <li>Send confirmations and follow-up messages.</li>
-            <li>Move information between business applications.</li>
-            <li>Generate reports and notifications.</li>
+           <li data-i18n="processItem1">Automatically organize incoming requests.</li>
+<li data-i18n="processItem2">Send confirmations and follow-up messages.</li>
+<li data-i18n="processItem3">Move information between business applications.</li>
+<li data-i18n="processItem4">Generate reports and notifications.</li>
         </ul>
 
         <div class="diagram">
-            <div class="diagram-title">How Automation Works</div>
-            <div class="diagram-flow">
-                <div class="diagram-box">Customer Request</div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-box">Automatic Processing</div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-box">Completed Task</div>
+            <div class="diagram-title" data-i18n="processDiagramTitle">How Automation Works</div>
+<div class="diagram-flow">
+    <div class="diagram-box" data-i18n="processDiagram1">Customer Request</div>
+    <div class="diagram-arrow">→</div>
+    <div class="diagram-box" data-i18n="processDiagram2">Automatic Processing</div>
+    <div class="diagram-arrow">→</div>
+    <div class="diagram-box" data-i18n="processDiagram3">Completed Task</div>
             </div>
         </div>
     </div>
@@ -538,26 +544,26 @@ footer {
     </div>
 
     <div class="text-side">
-        <h2>AI-Powered Workflows</h2>
-        <p>
-            AI can help understand information, organize messages and support
-            decisions. We connect AI with the tools your business already uses.
-        </p>
-        <ul>
-            <li>Read and classify incoming emails.</li>
-            <li>Extract important information from documents.</li>
-            <li>Prepare summaries and structured reports.</li>
-            <li>Route requests to the right person or department.</li>
+        <h2 data-i18n="workflowTitle">AI-Powered Workflows</h2>
+        <p data-i18n="workflowText">
+    AI can help understand information, organize messages and support
+    decisions. We connect AI with the tools your business already uses.
+</p>
+<ul>
+    <li data-i18n="workflowItem1">Read and classify incoming emails.</li>
+    <li data-i18n="workflowItem2">Extract important information from documents.</li>
+    <li data-i18n="workflowItem3">Prepare summaries and structured reports.</li>
+    <li data-i18n="workflowItem4">Route requests to the right person or department.</li>
         </ul>
 
         <div class="diagram">
-            <div class="diagram-title">An AI-Powered Workflow</div>
-            <div class="diagram-flow">
-                <div class="diagram-box">Email or Document</div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-box">AI Understands</div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-box">Organized Result</div>
+            <div class="diagram-title" data-i18n="workflowDiagramTitle">An AI-Powered Workflow</div>
+<div class="diagram-flow">
+    <div class="diagram-box" data-i18n="workflowDiagram1">Email or Document</div>
+    <div class="diagram-arrow">→</div>
+    <div class="diagram-box" data-i18n="workflowDiagram2">AI Understands</div>
+    <div class="diagram-arrow">→</div>
+    <div class="diagram-box" data-i18n="workflowDiagram3">Organized Result</div>
             </div>
         </div>
     </div>
@@ -570,119 +576,123 @@ footer {
     </div>
 
     <div class="text-side">
-        <h2>AI Agents & Virtual Assistants</h2>
-        <p>
-            AI agents can help with specific business tasks by following instructions,
-            using connected tools and working with information.
-        </p>
-        <ul>
-            <li>Answer common customer questions.</li>
-            <li>Help organize appointments and inquiries.</li>
-            <li>Find information in approved business documents.</li>
-            <li>Assist employees with routine processes.</li>
-        </ul>
+       <h2 data-i18n="agentsTitle">AI Agents & Virtual Assistants</h2>
 
-        <div class="diagram">
-            <div class="diagram-title">How an AI Assistant Helps</div>
-            <div class="diagram-flow">
-                <div class="diagram-box">Customer Question</div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-box">AI Assistant</div>
-                <div class="diagram-arrow">→</div>
-                <div class="diagram-box">Helpful Response</div>
+<p data-i18n="agentsText">
+    AI agents can help with specific business tasks by following instructions,
+    using connected tools and working with information.
+</p>
+
+<ul>
+    <li data-i18n="agentsItem1">Answer common customer questions.</li>
+    <li data-i18n="agentsItem2">Help organize appointments and inquiries.</li>
+    <li data-i18n="agentsItem3">Find information in approved business documents.</li>
+    <li data-i18n="agentsItem4">Assist employees with routine processes.</li>
+</ul>
+
+<div class="diagram">
+    <div class="diagram-title" data-i18n="agentsDiagramTitle">How an AI Assistant Helps</div>
+    <div class="diagram-flow">
+        <div class="diagram-box" data-i18n="agentsDiagram1">Customer Question</div>
+        <div class="diagram-arrow">→</div>
+        <div class="diagram-box" data-i18n="agentsDiagram2">AI Assistant</div>
+        <div class="diagram-arrow">→</div>
+        <div class="diagram-box" data-i18n="agentsDiagram3">Helpful Response</div>
             </div>
         </div>
     </div>
 </section>
 
 <section class="benefits">
-    <h2>What Can Automation Improve?</h2>
-    <p>
-        Practical solutions designed around the way your business works.
-    </p>
+    <h2 data-i18n="benefitsTitle">What Can Automation Improve?</h2>
+<p data-i18n="benefitsText">
+    Practical solutions designed around the way your business works.
+</p>
 
-    <div class="benefit-grid">
-        <div class="benefit">
-            <h3>Save Time</h3>
-            <p>Reduce repetitive manual tasks and give your team more time for important work.</p>
-        </div>
+<div class="benefit-grid">
+    <div class="benefit">
+        <h3 data-i18n="benefit1Title">Save Time</h3>
+        <p data-i18n="benefit1Text">Reduce repetitive manual tasks and give your team more time for important work.</p>
+    </div>
 
-        <div class="benefit">
-            <h3>Reduce Errors</h3>
-            <p>Use consistent workflows to reduce manual copying and missed information.</p>
-        </div>
+    <div class="benefit">
+        <h3 data-i18n="benefit2Title">Reduce Errors</h3>
+        <p data-i18n="benefit2Text">Use consistent workflows to reduce manual copying and missed information.</p>
+    </div>
 
-        <div class="benefit">
-            <h3>Connect Tools</h3>
-            <p>Help your applications share information without unnecessary manual steps.</p>
-        </div>
+    <div class="benefit">
+        <h3 data-i18n="benefit3Title">Connect Tools</h3>
+        <p data-i18n="benefit3Text">Help your applications share information without unnecessary manual steps.</p>
+    </div>
 
-        <div class="benefit">
-            <h3>Improve Service</h3>
-            <p>Respond to common requests faster and keep customers informed.</p>
-        </div>
+    <div class="benefit">
+        <h3 data-i18n="benefit4Title">Improve Service</h3>
+        <p data-i18n="benefit4Text">Respond to common requests faster and keep customers informed.</p>
+    </div>
 
-        <div class="benefit">
-            <h3>Stay Organized</h3>
-            <p>Keep business information moving to the right place.</p>
-        </div>
+    <div class="benefit">
+        <h3 data-i18n="benefit5Title">Stay Organized</h3>
+        <p data-i18n="benefit5Text">Keep business information moving to the right place.</p>
+    </div>
 
-        <div class="benefit">
-            <h3>Grow Efficiently</h3>
-            <p>Build processes that can support more work as your business grows.</p>
+    <div class="benefit">
+        <h3 data-i18n="benefit6Title">Grow Efficiently</h3>
+        <p data-i18n="benefit6Text">Build processes that can support more work as your business grows.</p>
+    </div>
+</div>
         </div>
     </div>
 </section>
 
 <section class="process">
-    <h2>How We Build Your Automation</h2>
-    <p>
-        Every solution starts with understanding the task and finding a practical way to improve it.
-    </p>
+    <h2 data-i18n="howTitle">How We Build Your Automation</h2>
+<p data-i18n="howText">
+    Every solution starts with understanding the task and finding a practical way to improve it.
+</p>
 
-    <div class="process-grid">
-        <div class="process-step">
-            <div class="number">01</div>
-            <h3>Understand</h3>
-            <p>We learn how your current process works and where time is being lost.</p>
-        </div>
-
-        <div class="process-step">
-            <div class="number">02</div>
-            <h3>Design</h3>
-            <p>We plan a simple workflow around your business needs.</p>
-        </div>
-
-        <div class="process-step">
-            <div class="number">03</div>
-            <h3>Build</h3>
-            <p>We connect the necessary applications and configure the automation.</p>
-        </div>
-
-        <div class="process-step">
-            <div class="number">04</div>
-            <h3>Test & Improve</h3>
-            <p>We test the workflow and improve it based on real results.</p>
-        </div>
+<div class="process-grid">
+    <div class="process-step">
+        <div class="number">01</div>
+        <h3 data-i18n="step1Title">Understand</h3>
+        <p data-i18n="step1Text">We learn how your current process works and where time is being lost.</p>
     </div>
+
+    <div class="process-step">
+        <div class="number">02</div>
+        <h3 data-i18n="step2Title">Design</h3>
+        <p data-i18n="step2Text">We plan a simple workflow around your business needs.</p>
+    </div>
+
+    <div class="process-step">
+        <div class="number">03</div>
+        <h3 data-i18n="step3Title">Build</h3>
+        <p data-i18n="step3Text">We connect the necessary applications and configure the automation.</p>
+    </div>
+
+    <div class="process-step">
+        <div class="number">04</div>
+        <h3 data-i18n="step4Title">Test & Improve</h3>
+        <p data-i18n="step4Text">We test the workflow and improve it based on real results.</p>
+    </div>
+</div>
 </section>
 
 <section class="cta">
     <canvas id="cta-background"></canvas>
 
-    <div class="eyebrow">Let's make work easier</div>
+    <div class="eyebrow" data-i18n="ctaEyebrow">Let's make work easier</div>
 
-    <h2>Ready to Automate Your Business?</h2>
+<h2 data-i18n="ctaTitle">Ready to Automate Your Business?</h2>
 
-    <p>
-        Tell us about your business and the tasks you want to improve.
-        We will help you find the right solution.
-    </p>
+<p data-i18n="ctaText">
+    Tell us about your business and the tasks you want to improve.
+    We will help you find the right solution.
+</p>
 
-    <a class="btn" href="mailto:aidoctorvp@gmail.com">Get in Touch</a>
+<a class="btn" href="mailto:aidoctorvp@gmail.com" data-i18n="ctaButton">Get in Touch</a>
 </section>
 
-<footer>
+<footer data-i18n="footerText">
     © 2026 AIDoctorV · AI Automation & Web Development
 </footer>
 
@@ -1046,7 +1056,263 @@ ctaObserver.observe(cta);
     drawCtaParticles();
 })();
 </script>
+<script>
+const automationTranslations = {
 
+    en: {
+        backHome: "← Back to Home",
+        eyebrow: "AIDoctorV · AI Automation",
+        heroTitle: "Let AI Handle the Repetitive Work. You Focus on Growing Your Business.",
+        heroText: "We help businesses automate everyday tasks, connect their tools and build smarter workflows. Less manual work. More time for what matters.",
+        heroButton: "Explore Our Services",
+        talkButton: "Let's Talk",
+
+        introTitle: "Work Smarter. Not Harder.",
+        introText: "Many businesses spend hours on tasks that could be handled automatically. We help connect your applications and create practical AI-powered systems that make everyday work easier.",
+
+        processTitle: "Business Process Automation",
+        processText: "Repetitive tasks can take valuable time away from running your business. Automation helps handle routine work in the background.",
+        processItem1: "Automatically organize incoming requests.",
+        processItem2: "Send confirmations and follow-up messages.",
+        processItem3: "Move information between business applications.",
+        processItem4: "Generate reports and notifications.",
+        processDiagramTitle: "How Automation Works",
+        processDiagram1: "Customer Request",
+        processDiagram2: "Automatic Processing",
+        processDiagram3: "Completed Task",
+
+        workflowTitle: "AI-Powered Workflows",
+        workflowText: "AI can help understand information, organize messages and support decisions. We connect AI with the tools your business already uses.",
+        workflowItem1: "Read and classify incoming emails.",
+        workflowItem2: "Extract important information from documents.",
+        workflowItem3: "Prepare summaries and structured reports.",
+        workflowItem4: "Route requests to the right person or department.",
+        workflowDiagramTitle: "An AI-Powered Workflow",
+        workflowDiagram1: "Email or Document",
+        workflowDiagram2: "AI Understands",
+        workflowDiagram3: "Organized Result",
+
+        agentsTitle: "AI Agents & Virtual Assistants",
+        agentsText: "AI agents can help with specific business tasks by following instructions, using connected tools and working with information.",
+        agentsItem1: "Answer common customer questions.",
+        agentsItem2: "Help organize appointments and inquiries.",
+        agentsItem3: "Find information in approved business documents.",
+        agentsItem4: "Assist employees with routine processes.",
+        agentsDiagramTitle: "How an AI Assistant Helps",
+        agentsDiagram1: "Customer Question",
+        agentsDiagram2: "AI Assistant",
+        agentsDiagram3: "Helpful Response",
+
+        benefitsTitle: "What Can Automation Improve?",
+        benefitsText: "Practical solutions designed around the way your business works.",
+        benefit1Title: "Save Time",
+        benefit1Text: "Reduce repetitive manual tasks and give your team more time for important work.",
+        benefit2Title: "Reduce Errors",
+        benefit2Text: "Use consistent workflows to reduce manual copying and missed information.",
+        benefit3Title: "Connect Tools",
+        benefit3Text: "Help your applications share information without unnecessary manual steps.",
+        benefit4Title: "Improve Service",
+        benefit4Text: "Respond to common requests faster and keep customers informed.",
+        benefit5Title: "Stay Organized",
+        benefit5Text: "Keep business information moving to the right place.",
+        benefit6Title: "Grow Efficiently",
+        benefit6Text: "Build processes that can support more work as your business grows.",
+
+        howTitle: "How We Build Your Automation",
+        howText: "Every solution starts with understanding the task and finding a practical way to improve it.",
+        step1Title: "Understand",
+        step1Text: "We learn how your current process works and where time is being lost.",
+        step2Title: "Design",
+        step2Text: "We plan a simple workflow around your business needs.",
+        step3Title: "Build",
+        step3Text: "We connect the necessary applications and configure the automation.",
+        step4Title: "Test & Improve",
+        step4Text: "We test the workflow and improve it based on real results.",
+
+        ctaEyebrow: "Let's make work easier",
+        ctaTitle: "Ready to Automate Your Business?",
+        ctaText: "Tell us about your business and the tasks you want to improve. We will help you find the right solution.",
+        ctaButton: "Get in Touch",
+
+        footerText: "© 2026 AIDoctorV · AI Automation & Web Development"
+    },
+
+    es: {
+        backHome: "← Volver al inicio",
+        eyebrow: "AIDoctorV · Automatización con IA",
+        heroTitle: "Deja que la IA se encargue del trabajo repetitivo. Tú concéntrate en hacer crecer tu negocio.",
+        heroText: "Ayudamos a las empresas a automatizar tareas diarias, conectar sus herramientas y crear procesos más inteligentes. Menos trabajo manual. Más tiempo para lo importante.",
+        heroButton: "Explora nuestros servicios",
+        talkButton: "Hablemos",
+
+        introTitle: "Trabaja de forma más inteligente, no más difícil.",
+        introText: "Muchas empresas dedican horas a tareas que podrían realizarse automáticamente. Te ayudamos a conectar tus aplicaciones y crear sistemas prácticos con IA que facilitan el trabajo diario.",
+
+        processTitle: "Automatización de procesos empresariales",
+        processText: "Las tareas repetitivas pueden quitarte tiempo valioso para dirigir tu negocio. La automatización se encarga de las tareas rutinarias en segundo plano.",
+        processItem1: "Organizar automáticamente las solicitudes recibidas.",
+        processItem2: "Enviar confirmaciones y mensajes de seguimiento.",
+        processItem3: "Transferir información entre aplicaciones empresariales.",
+        processItem4: "Generar informes y notificaciones.",
+        processDiagramTitle: "Cómo funciona la automatización",
+        processDiagram1: "Solicitud del cliente",
+        processDiagram2: "Procesamiento automático",
+        processDiagram3: "Tarea completada",
+
+        workflowTitle: "Procesos impulsados por IA",
+        workflowText: "La IA puede ayudar a comprender información, organizar mensajes y apoyar la toma de decisiones. Conectamos la IA con las herramientas que tu empresa ya utiliza.",
+        workflowItem1: "Leer y clasificar los correos electrónicos recibidos.",
+        workflowItem2: "Extraer información importante de documentos.",
+        workflowItem3: "Preparar resúmenes e informes estructurados.",
+        workflowItem4: "Dirigir las solicitudes a la persona o departamento adecuado.",
+        workflowDiagramTitle: "Un proceso impulsado por IA",
+        workflowDiagram1: "Correo o documento",
+        workflowDiagram2: "La IA comprende",
+        workflowDiagram3: "Resultado organizado",
+
+        agentsTitle: "Agentes de IA y asistentes virtuales",
+        agentsText: "Los agentes de IA pueden ayudar con tareas empresariales específicas siguiendo instrucciones, utilizando herramientas conectadas y trabajando con información.",
+        agentsItem1: "Responder preguntas frecuentes de los clientes.",
+        agentsItem2: "Ayudar a organizar citas y consultas.",
+        agentsItem3: "Encontrar información en documentos empresariales autorizados.",
+        agentsItem4: "Ayudar a los empleados con procesos rutinarios.",
+        agentsDiagramTitle: "Cómo ayuda un asistente de IA",
+        agentsDiagram1: "Pregunta del cliente",
+        agentsDiagram2: "Asistente de IA",
+        agentsDiagram3: "Respuesta útil",
+
+        benefitsTitle: "¿Qué puede mejorar la automatización?",
+        benefitsText: "Soluciones prácticas diseñadas según la forma de trabajar de tu empresa.",
+        benefit1Title: "Ahorrar tiempo",
+        benefit1Text: "Reducir las tareas manuales repetitivas y dar a tu equipo más tiempo para el trabajo importante.",
+        benefit2Title: "Reducir errores",
+        benefit2Text: "Utilizar procesos consistentes para reducir la copia manual y la pérdida de información.",
+        benefit3Title: "Conectar herramientas",
+        benefit3Text: "Permitir que tus aplicaciones compartan información sin pasos manuales innecesarios.",
+        benefit4Title: "Mejorar el servicio",
+        benefit4Text: "Responder más rápido a las solicitudes habituales y mantener informados a los clientes.",
+        benefit5Title: "Mantener el orden",
+        benefit5Text: "Mantener la información empresarial organizada y en el lugar correcto.",
+        benefit6Title: "Crecer eficientemente",
+        benefit6Text: "Crear procesos capaces de gestionar más trabajo a medida que crece tu empresa.",
+
+        howTitle: "Cómo desarrollamos tu automatización",
+        howText: "Cada solución comienza por comprender la tarea y encontrar una forma práctica de mejorarla.",
+        step1Title: "Comprender",
+        step1Text: "Conocemos cómo funciona tu proceso actual y dónde se está perdiendo tiempo.",
+        step2Title: "Diseñar",
+        step2Text: "Planificamos un proceso sencillo según las necesidades de tu empresa.",
+        step3Title: "Desarrollar",
+        step3Text: "Conectamos las aplicaciones necesarias y configuramos la automatización.",
+        step4Title: "Probar y mejorar",
+        step4Text: "Probamos el proceso y lo mejoramos según los resultados reales.",
+
+        ctaEyebrow: "Hagamos el trabajo más fácil",
+        ctaTitle: "¿Listo para automatizar tu negocio?",
+        ctaText: "Cuéntanos sobre tu empresa y las tareas que quieres mejorar. Te ayudaremos a encontrar la solución adecuada.",
+        ctaButton: "Contáctanos",
+
+        footerText: "© 2026 AIDoctorV · Automatización con IA y desarrollo web"
+    },
+
+    ru: {
+        backHome: "← На главную",
+        eyebrow: "AIDoctorV · Автоматизация с ИИ",
+        heroTitle: "Пусть ИИ выполняет повторяющуюся работу. А вы сосредоточьтесь на развитии бизнеса.",
+        heroText: "Мы помогаем компаниям автоматизировать повседневные задачи, объединять инструменты и создавать более эффективные рабочие процессы. Меньше ручной работы. Больше времени на главное.",
+        heroButton: "Наши услуги",
+        talkButton: "Связаться с нами",
+
+        introTitle: "Работайте умнее, а не усерднее.",
+        introText: "Многие компании тратят часы на задачи, которые можно выполнять автоматически. Мы помогаем объединять приложения и создавать практические системы на базе ИИ, упрощающие повседневную работу.",
+
+        processTitle: "Автоматизация бизнес-процессов",
+        processText: "Повторяющиеся задачи отнимают ценное время, которое можно уделить развитию бизнеса. Автоматизация выполняет рутинную работу в фоновом режиме.",
+        processItem1: "Автоматически организовывать входящие запросы.",
+        processItem2: "Отправлять подтверждения и последующие сообщения.",
+        processItem3: "Передавать информацию между бизнес-приложениями.",
+        processItem4: "Создавать отчёты и уведомления.",
+        processDiagramTitle: "Как работает автоматизация",
+        processDiagram1: "Запрос клиента",
+        processDiagram2: "Автоматическая обработка",
+        processDiagram3: "Задача выполнена",
+
+        workflowTitle: "Рабочие процессы с использованием ИИ",
+        workflowText: "ИИ помогает анализировать информацию, организовывать сообщения и поддерживать принятие решений. Мы подключаем ИИ к инструментам, которые ваша компания уже использует.",
+        workflowItem1: "Читать и классифицировать входящие письма.",
+        workflowItem2: "Извлекать важную информацию из документов.",
+        workflowItem3: "Готовить краткие обзоры и структурированные отчёты.",
+        workflowItem4: "Направлять запросы нужному сотруднику или отделу.",
+        workflowDiagramTitle: "Рабочий процесс с ИИ",
+        workflowDiagram1: "Письмо или документ",
+        workflowDiagram2: "ИИ анализирует",
+        workflowDiagram3: "Организованный результат",
+
+        agentsTitle: "ИИ-агенты и виртуальные помощники",
+        agentsText: "ИИ-агенты помогают выполнять определённые бизнес-задачи, следуя инструкциям, используя подключённые инструменты и обрабатывая информацию.",
+        agentsItem1: "Отвечать на частые вопросы клиентов.",
+        agentsItem2: "Помогать организовывать встречи и запросы.",
+        agentsItem3: "Находить информацию в разрешённых бизнес-документах.",
+        agentsItem4: "Помогать сотрудникам выполнять повседневные процессы.",
+        agentsDiagramTitle: "Как помогает ИИ-помощник",
+        agentsDiagram1: "Вопрос клиента",
+        agentsDiagram2: "ИИ-помощник",
+        agentsDiagram3: "Полезный ответ",
+
+        benefitsTitle: "Что может улучшить автоматизация?",
+        benefitsText: "Практические решения, разработанные с учётом особенностей работы вашего бизнеса.",
+        benefit1Title: "Экономия времени",
+        benefit1Text: "Сокращение повторяющихся ручных задач и больше времени для важных дел.",
+        benefit2Title: "Меньше ошибок",
+        benefit2Text: "Единые рабочие процессы помогают сократить ручное копирование и потерю информации.",
+        benefit3Title: "Объединение инструментов",
+        benefit3Text: "Ваши приложения смогут обмениваться информацией без лишних ручных действий.",
+        benefit4Title: "Лучший сервис",
+        benefit4Text: "Более быстрые ответы на типичные запросы и постоянное информирование клиентов.",
+        benefit5Title: "Порядок в работе",
+        benefit5Text: "Бизнес-информация всегда поступает в нужное место.",
+        benefit6Title: "Эффективный рост",
+        benefit6Text: "Создание процессов, способных поддерживать растущий объём работы.",
+
+        howTitle: "Как мы создаём автоматизацию",
+        howText: "Каждое решение начинается с понимания задачи и поиска практичного способа её улучшить.",
+        step1Title: "Понимание",
+        step1Text: "Мы изучаем текущий процесс и определяем, где теряется время.",
+        step2Title: "Проектирование",
+        step2Text: "Мы планируем простой рабочий процесс с учётом потребностей вашего бизнеса.",
+        step3Title: "Разработка",
+        step3Text: "Мы подключаем необходимые приложения и настраиваем автоматизацию.",
+        step4Title: "Тестирование и улучшение",
+        step4Text: "Мы тестируем процесс и улучшаем его на основе реальных результатов.",
+
+        ctaEyebrow: "Сделаем работу проще",
+        ctaTitle: "Готовы автоматизировать свой бизнес?",
+        ctaText: "Расскажите нам о своей компании и задачах, которые вы хотите улучшить. Мы поможем найти подходящее решение.",
+        ctaButton: "Связаться с нами",
+
+        footerText: "© 2026 AIDoctorV · Автоматизация с ИИ и веб-разработка"
+    }
+};
+
+function applyAutomationLanguage() {
+    const savedLanguage = localStorage.getItem("siteLanguage") || "en";
+    const language = automationTranslations[savedLanguage]
+        ? savedLanguage
+        : "en";
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.getAttribute("data-i18n");
+
+        if (automationTranslations[language][key]) {
+            element.textContent = automationTranslations[language][key];
+        }
+    });
+}
+
+applyAutomationLanguage();
+</script>
 
 </body>
 </html>
