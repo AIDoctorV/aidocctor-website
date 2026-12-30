@@ -361,6 +361,30 @@ width: 100%;
     cursor: pointer;
     transition: transform 0.4s ease;
 }
+        #doctorv-container.active {
+    width: 280px;
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%) scale(1.15);
+    transition: all 0.8s ease;
+}
+        #doctorv-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 10, 30, 0.82);
+    box-shadow: inset 0 0 150px rgba(20, 125, 232, 0.35);
+    z-index: 9997;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease;
+}
+
+#doctorv-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
 
 #doctorv-container img {
     display: block;
@@ -802,6 +826,7 @@ const savedLanguage = localStorage.getItem('siteLanguage') || 'en';
 changeLanguage(savedLanguage);
 </script>
 </script>
+    <div id="doctorv-overlay"></div>
     <div id="doctorv-container">
     <div id="doctorv-bubble"></div>
     <img src="doctorv-transparent.png" alt="DoctorV">
@@ -813,8 +838,12 @@ let x = 25;
 let y = 25;
 let dx = 0.35;
 let dy = 0.25;
-
+let doctorVActive = false;
 function moveDoctorV() {
+        if (doctorVActive) {
+        requestAnimationFrame(moveDoctorV);
+        return;
+    }
     const maxX = window.innerWidth - doctorV.offsetWidth;
     const maxY = window.innerHeight - doctorV.offsetHeight;
 
@@ -833,6 +862,19 @@ function moveDoctorV() {
 }
 
 moveDoctorV();
+        doctorV.addEventListener("click", function() {
+    doctorVActive = true;
+
+    doctorV.style.left = "";
+    doctorV.style.top = "";
+    doctorV.style.right = "";
+    doctorV.style.bottom = "";
+
+    doctorV.classList.add("active");
+    document.getElementById("doctorv-overlay").classList.add("active");
+
+    bubble.classList.remove("show");
+});
   const bubble = document.getElementById("doctorv-bubble");
 
 const doctorVMessages = {
