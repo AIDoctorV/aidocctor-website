@@ -399,7 +399,22 @@ width: 100%;
     height: auto;
     filter: drop-shadow(0 0 12px rgba(20, 125, 232, 0.5));
 }
-
+#doctorv-stop {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    width: 28px;
+    height: 28px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: red;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 22px;
+    cursor: pointer;
+    z-index: 10001;
+}
 #doctorv-intro-video {
     display: none;
     width: 100%;
@@ -409,7 +424,9 @@ width: 100%;
 #doctorv-container.active img {
     display: none;
 }
-
+#doctorv-container.active #doctorv-stop {
+    display: none;
+}
 #doctorv-container.active #doctorv-intro-video {
     display: block;
 }
@@ -899,6 +916,7 @@ changeLanguage(savedLanguage);
   <div id="doctorv-overlay"></div>
     <div id="doctorv-container">
     <div id="doctorv-bubble"></div>
+        <button id="doctorv-stop" type="button">×</button>
         <video id="doctorv-intro-video" muted playsinline>
     <source src="HeyGen Video_original-nobg.webm" type="video/webm">
     <source src="HeyGen Video_original-nobg_1.mov" type="video/quicktime">
@@ -918,8 +936,13 @@ let y = 25;
 let dx = 0.35;
 let dy = 0.25;
 let doctorVActive = false;
+        let doctorVStopped = false;
 function moveDoctorV() {
-        if (doctorVActive) {
+    if (doctorVStopped) {
+        return;
+    }
+
+    if (doctorVActive) {
         requestAnimationFrame(moveDoctorV);
         return;
     }
@@ -941,6 +964,19 @@ function moveDoctorV() {
 }
 
 moveDoctorV();
+        document.getElementById("doctorv-stop").addEventListener("click", function(event) {
+    event.stopPropagation();
+
+    doctorVStopped = true;
+
+    doctorV.style.left = "auto";
+    doctorV.style.top = "auto";
+    doctorV.style.right = "25px";
+    doctorV.style.bottom = "25px";
+
+    doctorV.classList.add("stopped");
+    this.style.display = "none";
+});
         doctorV.addEventListener("click", function() {
     doctorVActive = true;
 
