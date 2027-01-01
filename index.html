@@ -460,7 +460,7 @@ width: 100%;
     display: none;
     position: absolute;
     left: 50%;
-    top: 56%;
+    top: calc(56% + 5mm);
     transform: translateX(-50%);
     width: 260px;
     justify-content: center;
@@ -477,9 +477,9 @@ width: 100%;
     min-width: 0;
     height: 42px;
     padding: 8px 4px;
-    background: #087be5;
-    color: white;
-    border: 2px solid white;
+    background: transparent;
+color: white;
+border: 2px solid white;
     border-radius: 8px;
     font-size: 15px;
     font-weight: bold;
@@ -982,7 +982,7 @@ const translations = {
         navContact: 'Contact',
         footerText: '© 2026 AIDoctorV. All rights reserved.',
 doctorWelcome: 'My name is <span>DoctorV</span>.<br>I listen and obey.<br>How can I help you?',
-doctorVoice: 'Voice Conversation',
+doctorVoice: 'Talk',
 doctorChat: 'Chat'
     },
 
@@ -1006,7 +1006,7 @@ doctorChat: 'Chat'
         navContact: 'Contacto',
         footerText: '© 2026 AIDoctorV. Todos los derechos reservados.',
            doctorWelcome: 'Mi nombre es <span>DoctorV</span>.<br>Escucho y Obedezco.<br>¿Cómo puedo ayudarte?',
-doctorVoice: 'Comunicación verbal',
+doctorVoice: 'Hablar',
 doctorChat: 'Chat'
     },
 
@@ -1030,7 +1030,7 @@ doctorChat: 'Chat'
         navContact: 'Контакты',
         footerText: '© 2026 AIDoctorV. Все права защищены.',
             doctorWelcome: 'Меня зовут <span>DoctorV</span>.<br>Слушаю и повинуюсь.<br>Чем могу помочь?',
-doctorVoice: 'Голосовое общение',
+doctorVoice: 'Голос',
 doctorChat: 'Чат'
     },
 };
