@@ -415,6 +415,27 @@ width: 100%;
     cursor: pointer;
     z-index: 10001;
 }
+ #doctorv-close {
+    display: none;
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 38px;
+    height: 38px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: red;
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    line-height: 32px;
+    cursor: pointer;
+    z-index: 10002;
+}
+
+#doctorv-container.active #doctorv-close {
+    display: block;
+}       
 #doctorv-intro-video {
     display: none;
     width: 100%;
@@ -921,9 +942,10 @@ changeLanguage(savedLanguage);
     <source src="HeyGen Video_original-nobg.webm" type="video/webm">
     <source src="HeyGen Video_original-nobg_1.mov" type="video/quicktime">
 </video>
+        <button id="doctorv-close" type="button">×</button>
         <div id="doctorv-welcome">
     My name is <span>DoctorV</span>.<br>
-    I listen and obey.<br>
+    I Listen and Obey.<br>
     How can I help you?
 </div>
     <img src="doctorv-transparent.png" alt="DoctorV">
@@ -1004,6 +1026,26 @@ moveDoctorV();
     document.getElementById("doctorv-overlay").classList.add("active");
 
     bubble.classList.remove("show");
+});
+        document.getElementById("doctorv-close").addEventListener("click", function(event) {
+    event.stopPropagation();
+
+    doctorVActive = false;
+    doctorVStopped = true;
+
+    doctorV.classList.remove("active");
+    doctorV.classList.add("stopped");
+
+    doctorV.style.left = "auto";
+    doctorV.style.top = "auto";
+    doctorV.style.right = "25px";
+    doctorV.style.bottom = "25px";
+
+    const video = document.getElementById("doctorv-intro-video");
+    video.pause();
+    video.currentTime = 0;
+
+    document.getElementById("doctorv-overlay").classList.remove("active");
 });
   const bubble = document.getElementById("doctorv-bubble");
 
