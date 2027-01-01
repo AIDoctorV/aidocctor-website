@@ -639,7 +639,21 @@ border: 2px solid white;
         transition: opacity 1s ease;
     }
 
-}           
+}          
+        /* NUEVAS REGLAS PARA MÓVILES IRÁN AQUÍ */
+        @media (max-width: 800px) {
+
+    #doctorv-container.active {
+        width: min(280px, 88vw);
+        max-height: 90dvh;
+        left: 50%;
+        top: 50%;
+        right: auto;
+        bottom: auto;
+        transform: translate(-50%, -50%);
+    }
+
+}
 </style>
 </head>
 
