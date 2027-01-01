@@ -878,6 +878,7 @@ const translations = {
         navServices: 'Services',
         navContact: 'Contact',
         footerText: '© 2026 AIDoctorV. All rights reserved.'
+        doctorWelcome: 'My name is <span>DoctorV</span>.<br>I listen and obey.<br>How can I help you?'
     },
 
     es: {
@@ -898,7 +899,8 @@ const translations = {
         navHome: 'Inicio',
         navServices: 'Servicios',
         navContact: 'Contacto',
-        footerText: '© 2026 AIDoctorV. Todos los derechos reservados.'
+        footerText: '© 2026 AIDoctorV. Todos los derechos reservados.',
+            doctorWelcome: 'Mi nombre es <span>DoctorV</span>.<br>Escucho y Obedezco.<br>¿Cómo puedo ayudarte?'
     },
 
     ru: {
@@ -919,7 +921,8 @@ const translations = {
         navHome: 'Главная',
         navServices: 'Услуги',
         navContact: 'Контакты',
-        footerText: '© 2026 AIDoctorV. Все права защищены.'
+        footerText: '© 2026 AIDoctorV. Все права защищены.',
+            doctorWelcome: 'Меня зовут <span>DoctorV</span>.<br>Слушаю и повинуюсь.<br>Чем могу помочь?'
     }
 };
 
@@ -948,7 +951,7 @@ changeLanguage(savedLanguage);
     <source src="HeyGen Video_original-nobg_1.mov" type="video/quicktime">
 </video>
         <button id="doctorv-close" type="button">×</button>
-        <div id="doctorv-welcome">
+        <div id="doctorv-welcome" data-i18n="doctorWelcome">
     My name is <span>DoctorV</span>.<br>
     I Listen and Obey.<br>
     How can I help you?
