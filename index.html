@@ -646,23 +646,22 @@ border: 2px solid white;
     #doctorv-container.active {
         width: min(420px, 96vw);
         max-height: 90dvh;
+        overflow-y: auto;
         left: 50%;
         top: 50%;
         right: auto;
         bottom: auto;
         transform: translate(-50%, -50%);
     }
-
-    #doctorv-container.active #doctorv-chat-window {
-        position: absolute;
-        top: calc(50% + 52px);
-        left: 50%;
-        transform: translateX(-50%);
-        width: 96%;
-        max-width: none;
-        margin: 0;
-    }
-
+#doctorv-container.active #doctorv-chat-window {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    margin: 15px 0 0;
+}
 }
 </style>
 </head>
