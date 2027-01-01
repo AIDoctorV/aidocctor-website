@@ -460,7 +460,7 @@ width: 100%;
     display: none;
     position: absolute;
     left: 50%;
-    top: calc(56% + 5mm);
+    top: calc(56% - 5mm);
     transform: translateX(-50%);
     width: 260px;
     justify-content: center;
@@ -491,7 +491,7 @@ border: 2px solid white;
 
 @media (max-width: 800px) {
     #doctorv-container.active #doctorv-actions {
-        top: 50%;
+        top: calc(50% - 5mm);
     }
 }
 
@@ -1032,7 +1032,7 @@ function changeLanguage(lang) {
 }
 
 const savedLanguage = localStorage.getItem('siteLanguage') || 'en';
-changeLanguage(savedLanguage);
+
 </script>
 
   <div id="doctorv-overlay"></div>
@@ -1227,7 +1227,9 @@ bubble.textContent = messages[messageIndex];
 }
 
 showDoctorVMessage();
-setInterval(showDoctorVMessage, 6000);      
+setInterval(showDoctorVMessage, 6000);  
+        const savedLanguage = localStorage.getItem("siteLanguage") || "en";
+changeLanguage(savedLanguage);
 </script>
 </body>
 </html>
