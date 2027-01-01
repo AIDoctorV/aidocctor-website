@@ -930,10 +930,18 @@ moveDoctorV();
         doctorV.addEventListener("click", function() {
     doctorVActive = true;
 
+    if (window.innerWidth <= 800) {
+    const rect = doctorV.getBoundingClientRect();
+    doctorV.style.left = rect.left + "px";
+    doctorV.style.top = rect.top + "px";
+    doctorV.style.right = "auto";
+    doctorV.style.bottom = "auto";
+} else {
     doctorV.style.left = "";
     doctorV.style.top = "";
     doctorV.style.right = "";
     doctorV.style.bottom = "";
+}
 
     doctorV.classList.add("active");
             document.getElementById("doctorv-intro-video").play();
