@@ -944,6 +944,12 @@ moveDoctorV();
 }
 
     doctorV.classList.add("active");
+            if (window.innerWidth <= 800) {
+    requestAnimationFrame(() => {
+        doctorV.style.left = "";
+        doctorV.style.top = "";
+    });
+}
             document.getElementById("doctorv-intro-video").play();
     document.getElementById("doctorv-overlay").classList.add("active");
 
