@@ -643,16 +643,18 @@ border: 2px solid white;
         /* NUEVAS REGLAS PARA MÓVILES IRÁN AQUÍ */
      @media (max-width: 800px) {
 
-    #doctorv-container.active {
-        width: min(420px, 96vw);
-        max-height: 90dvh;
-        overflow-y: auto;
-        left: 50%;
-        top: 50%;
-        right: auto;
-        bottom: auto;
-        transform: translate(-50%, -50%);
-    }
+   #doctorv-container.active {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    left: 0;
+    top: 0;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
 #doctorv-container.active #doctorv-chat-window {
     position: relative;
     top: auto;
@@ -663,9 +665,10 @@ border: 2px solid white;
     margin: 15px 0 0;
 }
          #doctorv-container.active #doctorv-intro-video {
+    display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100dvh;
+    object-fit: cover;
 }
    #doctorv-container.active #doctorv-actions {
     position: relative;
