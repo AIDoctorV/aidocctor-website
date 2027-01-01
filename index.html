@@ -458,9 +458,43 @@ width: 100%;
 }
         #doctorv-actions {
     display: none;
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    transform: translateX(-50%);
+    width: 260px;
     justify-content: center;
-    gap: 12px;
-    margin-bottom: 12px;
+    gap: 10px;
+    margin: 0;
+}
+
+#doctorv-container.active #doctorv-actions {
+    display: flex;
+}
+
+#doctorv-actions button {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 8px 4px;
+    background: #087be5;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+#doctorv-actions button:hover {
+    background: #005bb5;
+}
+
+@media (max-width: 800px) {
+    #doctorv-container.active #doctorv-actions {
+        top: 50%;
+    }
 }
 
 #doctorv-container.active #doctorv-actions {
