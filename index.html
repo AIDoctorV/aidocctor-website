@@ -912,13 +912,7 @@ changeLanguage(savedLanguage);
 </div>
     <script>
 const doctorV = document.getElementById("doctorv-container");
-const doctorVideo = document.getElementById("doctorv-intro-video");
 
-if (window.matchMedia("(max-width: 800px)").matches) {
-    doctorVideo.innerHTML = '<source src="HeyGen Video_original-nobg_1.mov" type="video/quicktime">';
-} else {
-    doctorVideo.innerHTML = '<source src="HeyGen Video_original-nobg.webm" type="video/webm">';
-}
 let x = 25;
 let y = 25;
 let dx = 0.35;
