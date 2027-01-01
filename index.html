@@ -391,6 +391,8 @@ width: 100%;
 #doctorv-overlay.active {
     opacity: 1;
     visibility: visible;
+}
+
 #doctorv-container img {
     display: block;
     width: 100%;
@@ -893,8 +895,8 @@ function changeLanguage(lang) {
 const savedLanguage = localStorage.getItem('siteLanguage') || 'en';
 changeLanguage(savedLanguage);
 </script>
-</script>
-    <div id="doctorv-overlay"></div>
+
+  <div id="doctorv-overlay"></div>
     <div id="doctorv-container">
     <div id="doctorv-bubble"></div>
         <video id="doctorv-intro-video" muted playsinline>
