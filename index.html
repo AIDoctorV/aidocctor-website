@@ -372,6 +372,11 @@ width: 100%;
     transform: translate(-50%, -50%) scale(1.15);
     transition: all 0.8s ease;
 }
+        @media (max-width: 800px) {
+    #doctorv-container.active {
+        transition: all 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
         #doctorv-overlay {
     position: fixed;
     inset: 0;
