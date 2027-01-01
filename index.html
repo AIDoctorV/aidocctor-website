@@ -641,16 +641,26 @@ border: 2px solid white;
 
 }          
         /* NUEVAS REGLAS PARA MÓVILES IRÁN AQUÍ */
-        @media (max-width: 800px) {
+     @media (max-width: 800px) {
 
     #doctorv-container.active {
-        width: min(280px, 88vw);
+        width: min(420px, 96vw);
         max-height: 90dvh;
         left: 50%;
         top: 50%;
         right: auto;
         bottom: auto;
         transform: translate(-50%, -50%);
+    }
+
+    #doctorv-container.active #doctorv-chat-window {
+        position: absolute;
+        top: calc(50% + 52px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: 96%;
+        max-width: none;
+        margin: 0;
     }
 
 }
