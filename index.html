@@ -456,6 +456,32 @@ width: 100%;
 #doctorv-container.active #doctorv-intro-video {
     display: block;
 }
+        #doctorv-actions {
+    display: none;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+#doctorv-container.active #doctorv-actions {
+    display: flex;
+}
+
+#doctorv-actions button {
+    background: #087be5;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+#doctorv-actions button:hover {
+    background: #005bb5;
+}
         #doctorv-welcome {
     display: none;
     color: #ffffff;
@@ -465,6 +491,49 @@ width: 100%;
     line-height: 1.6;
     margin-top: 20px;
     text-shadow: 0 0 15px rgba(37, 99, 235, 0.8);
+}
+        #doctorv-chat-window {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    margin: 15px auto 0;
+    padding: 15px;
+    background: rgba(5, 15, 35, 0.96);
+    border: 2px solid white;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(37, 99, 235, 0.7);
+}
+
+#doctorv-chat-messages {
+    height: 220px;
+    overflow-y: auto;
+    color: white;
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+#doctorv-chat-input-area {
+    display: flex;
+    gap: 8px;
+}
+
+#doctorv-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid white;
+    border-radius: 6px;
+    background: #102344;
+    color: white;
+}
+
+#doctorv-chat-send {
+    padding: 10px 15px;
+    background: #087be5;
+    color: white;
+    border: 2px solid white;
+    border-radius: 6px;
+    cursor: pointer;
 }
 
 #doctorv-welcome span {
@@ -878,7 +947,9 @@ const translations = {
         navServices: 'Services',
         navContact: 'Contact',
         footerText: '© 2026 AIDoctorV. All rights reserved.',
-        doctorWelcome: 'My name is <span>DoctorV</span>.<br>I listen and obey.<br>How can I help you?'
+doctorWelcome: 'My name is <span>DoctorV</span>.<br>I listen and obey.<br>How can I help you?',
+doctorVoice: 'Voice Conversation',
+doctorChat: 'Chat'
     },
 
     es: {
@@ -900,7 +971,9 @@ const translations = {
         navServices: 'Servicios',
         navContact: 'Contacto',
         footerText: '© 2026 AIDoctorV. Todos los derechos reservados.',
-            doctorWelcome: 'Mi nombre es <span>DoctorV</span>.<br>Escucho y Obedezco.<br>¿Cómo puedo ayudarte?'
+           doctorWelcome: 'Mi nombre es <span>DoctorV</span>.<br>Escucho y Obedezco.<br>¿Cómo puedo ayudarte?',
+doctorVoice: 'Comunicación verbal',
+doctorChat: 'Chat'
     },
 
     ru: {
@@ -922,8 +995,10 @@ const translations = {
         navServices: 'Услуги',
         navContact: 'Контакты',
         footerText: '© 2026 AIDoctorV. Все права защищены.',
-            doctorWelcome: 'Меня зовут <span>DoctorV</span>.<br>Слушаю и повинуюсь.<br>Чем могу помочь?'
-    }
+            doctorWelcome: 'Меня зовут <span>DoctorV</span>.<br>Слушаю и повинуюсь.<br>Чем могу помочь?',
+doctorVoice: 'Голосовое общение',
+doctorChat: 'Чат'
+    },
 };
 
 function changeLanguage(lang) {
@@ -951,10 +1026,32 @@ changeLanguage(savedLanguage);
     <source src="HeyGen Video_original-nobg_1.mov" type="video/quicktime">
 </video>
         <button id="doctorv-close" type="button">×</button>
+        <div id="doctorv-actions">
+    <button id="doctorv-voice" type="button" data-i18n="doctorVoice">
+        Comunicación verbal
+    </button>
+
+    <button id="doctorv-chat-button" type="button" data-i18n="doctorChat">
+        Chat
+    </button>
+</div>
         <div id="doctorv-welcome" data-i18n="doctorWelcome">
     My name is <span>DoctorV</span>.<br>
     I Listen and Obey.<br>
     How can I help you?
+</div>
+
+<div id="doctorv-chat-window">
+    <div id="doctorv-chat-messages"></div>
+
+    <div id="doctorv-chat-input-area">
+        <input
+            type="text"
+            id="doctorv-chat-input"
+            placeholder="Type your message..."
+        >
+        <button id="doctorv-chat-send" type="button">Send</button>
+    </div>
 </div>
     <img src="doctorv-transparent.png" alt="DoctorV">
 </div>
@@ -1054,6 +1151,27 @@ moveDoctorV();
     video.currentTime = 0;
 
     document.getElementById("doctorv-overlay").classList.remove("active");
+});
+        document.getElementById("doctorv-chat-button").addEventListener("click", function(event) {
+    event.stopPropagation();
+
+    document.getElementById("doctorv-welcome").style.display = "none";
+    document.getElementById("doctorv-chat-window").style.display = "block";
+});
+        let doctorVMicrophoneStream = null;
+
+document.getElementById("doctorv-voice").addEventListener("click", async function(event) {
+    event.stopPropagation();
+
+    try {
+        doctorVMicrophoneStream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        console.log("Micrófono autorizado");
+    } catch (error) {
+        alert("No se pudo acceder al micrófono. Comprueba los permisos del navegador.");
+    }
 });
   const bubble = document.getElementById("doctorv-bubble");
 
