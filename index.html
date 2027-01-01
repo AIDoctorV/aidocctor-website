@@ -1124,6 +1124,7 @@ moveDoctorV();
 });
         doctorV.addEventListener("click", function() {
     doctorVActive = true;
+            document.getElementById("doctorv-welcome").style.display = "";
 
     if (window.innerWidth <= 800) {
     const rect = doctorV.getBoundingClientRect();
