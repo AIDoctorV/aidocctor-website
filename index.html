@@ -1180,24 +1180,24 @@ moveDoctorV();
 });
         doctorV.addEventListener("click", function() {
     doctorVActive = true;
-            const language = localStorage.getItem("siteLanguage") || "en";
-const message = doctorVoiceMessages[language];
+          const language = localStorage.getItem("siteLanguage") || "en";
 
-if ("speechSynthesis" in window && message) {
-    window.speechSynthesis.cancel();
+const audioFiles = {
+    en: "https://raw.githubusercontent.com/AIDoctorV/aidocctor-website/main/English.mp3",
+    es: "https://raw.githubusercontent.com/AIDoctorV/aidocctor-website/main/Spanish.mp3",
+    ru: "https://raw.githubusercontent.com/AIDoctorV/aidocctor-website/main/Russian.mp3"
+};
 
-    const speechMessage = message.replace(/\. /g, "... ");
-const speech = new SpeechSynthesisUtterance(speechMessage);
-speech.text = speechMessage;
-
-    speech.lang = language === "ru" ? "ru-RU" :
-                  language === "es" ? "es-ES" : "en-US";
-
-    speech.rate = 0.92;
-    speech.pitch = 0.9;
-
-    window.speechSynthesis.speak(speech);
+if (window.doctorVAudio) {
+    window.doctorVAudio.pause();
+    window.doctorVAudio.currentTime = 0;
 }
+
+window.doctorVAudio = new Audio(audioFiles[language] || audioFiles.en);
+
+window.doctorVAudio.play().catch(error => {
+    console.error("DoctorV audio could not play:", error);
+});
             document.getElementById("doctorv-welcome").style.display = "";
 
     if (window.innerWidth <= 800) {
