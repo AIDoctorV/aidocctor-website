@@ -462,6 +462,228 @@ footer {
         transform: rotate(90deg);
     }
 }
+
+    /* DOCTORV - FIXED POSITION */
+#doctorv-container {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 130px;
+    z-index: 9999;
+    cursor: pointer;
+}
+
+#doctorv-container.active {
+    width: 280px;
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%) scale(1.15);
+}
+
+#doctorv-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 10, 30, 0.82);
+    z-index: 9997;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease;
+}
+
+#doctorv-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#doctorv-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+#doctorv-container.active img {
+    display: none;
+}
+
+#doctorv-intro-video {
+    display: none;
+    width: 100%;
+    height: auto;
+}
+
+#doctorv-container.active #doctorv-intro-video {
+    display: block;
+}
+
+#doctorv-close {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 23px;
+    width: 38px;
+    height: 38px;
+    border: 2px solid white;
+    border-radius: 50%;
+    background: red;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    z-index: 10002;
+}
+
+#doctorv-container.active #doctorv-close {
+    display: block;
+}
+
+#doctorv-actions {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    transform: translateX(-50%);
+    width: 260px;
+    gap: 10px;
+}
+
+#doctorv-container.active #doctorv-actions {
+    display: flex;
+}
+
+#doctorv-actions button {
+    flex: 1;
+    height: 42px;
+    background: transparent;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#doctorv-welcome {
+    display: none;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1.6;
+}
+
+#doctorv-container.active #doctorv-welcome {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 66%;
+    transform: translateX(-50%);
+    width: 260px;
+    max-width: 90vw;
+    background: rgba(5, 20, 45, 0.25);
+    border: 4px solid #168bff;
+    border-radius: 15px;
+    padding: 22px;
+}
+
+#doctorv-welcome span {
+    color: #60a5fa;
+}
+
+#doctorv-chat-window {
+    display: none;
+    width: 100%;
+    max-width: 420px;
+    margin: 15px auto 0;
+    padding: 15px;
+    background: #102344;
+    border: 2px solid white;
+    border-radius: 12px;
+}
+
+#doctorv-chat-messages {
+    height: 220px;
+    overflow-y: auto;
+    color: white;
+}
+
+#doctorv-chat-input-area {
+    display: flex;
+    gap: 8px;
+}
+
+#doctorv-chat-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    background: #102344;
+    color: white;
+}
+
+#doctorv-chat-send {
+    padding: 10px 15px;
+    background: #087be5;
+    color: white;
+    border: 2px solid white;
+    border-radius: 6px;
+}
+
+#doctorv-bubble {
+    position: absolute;
+    bottom: 100%;
+    right: 30%;
+    background: white;
+    color: #e32636;
+    padding: 15px 22px;
+    border-radius: 50%;
+    opacity: 0;
+}
+
+#doctorv-bubble.show {
+    opacity: 1;
+}
+
+#doctorv-container.active #doctorv-bubble {
+    display: none;
+}
+
+/* MOBILE */
+@media (max-width: 800px) {
+    #doctorv-container.active {
+        width: 100vw;
+        height: 100dvh;
+        left: 0;
+        top: 0;
+        right: auto;
+        bottom: auto;
+        transform: none;
+        overflow-y: auto;
+        box-sizing: border-box;
+    }
+
+    #doctorv-container.active #doctorv-intro-video {
+        width: 100%;
+        height: 100dvh;
+        object-fit: cover;
+    }
+
+    #doctorv-container.active #doctorv-actions,
+    #doctorv-container.active #doctorv-welcome {
+        position: relative;
+        top: auto;
+        left: auto;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        margin: 12px 0 0;
+    }
+
+    #doctorv-container.active #doctorv-chat-window {
+        width: 100%;
+        max-width: none;
+    }
+}
+
 </style>
 </head>
 
@@ -696,6 +918,44 @@ footer {
     © 2026 AIDoctorV · AI Automation & Web Development
 </footer>
 
+   <div id="doctorv-overlay"></div>
+
+<div id="doctorv-container">
+    <div id="doctorv-bubble"></div>
+
+    <video id="doctorv-intro-video" muted playsinline>
+        <source src="HeyGen Video_original-nobg.webm" type="video/webm">
+        <source src="HeyGen Video_original-nobg_1.mov" type="video/quicktime">
+    </video>
+
+    <button id="doctorv-close" type="button">×</button>
+
+    <div id="doctorv-actions">
+        <button id="doctorv-voice" type="button" data-i18n="doctorVoice">
+            Comunicación verbal
+        </button>
+        <button id="doctorv-chat-button" type="button" data-i18n="doctorChat">
+            Chat
+        </button>
+    </div>
+
+    <div id="doctorv-welcome" data-i18n="doctorWelcome">
+        My name is <span>DoctorV</span>.<br>
+        I Listen and Obey.<br>
+        How can I help you?
+    </div>
+
+    <div id="doctorv-chat-window">
+        <div id="doctorv-chat-messages"></div>
+        <div id="doctorv-chat-input-area">
+            <input type="text" id="doctorv-chat-input" placeholder="Type your message...">
+            <button id="doctorv-chat-send" type="button">Send</button>
+        </div>
+    </div>
+
+    <img src="doctorv-transparent.png" alt="DoctorV">
+</div>
+   
 <script>
 (function () {
     const hero = document.querySelector(".hero");
@@ -1134,7 +1394,10 @@ const automationTranslations = {
         ctaText: "Tell us about your business and the tasks you want to improve. We will help you find the right solution.",
         ctaButton: "Get in Touch",
 
-        footerText: "© 2026 AIDoctorV · AI Automation & Web Development"
+        footerText: "© 2026 AIDoctorV · AI Automation & Web Development",
+doctorWelcome: "My name is <span>DoctorV</span>.<br>I Listen and Obey.<br>How can I help you?",
+doctorVoice: "Talk",
+doctorChat: "Chat"
     },
 
     es: {
@@ -1212,7 +1475,10 @@ const automationTranslations = {
         ctaText: "Cuéntanos sobre tu empresa y las tareas que quieres mejorar. Te ayudaremos a encontrar la solución adecuada.",
         ctaButton: "Contáctanos",
 
-        footerText: "© 2026 AIDoctorV · Automatización con IA y desarrollo web"
+        footerText: "© 2026 AIDoctorV · Automatización con IA y desarrollo web",
+doctorWelcome: "Me llamo <span>DoctorV</span>.<br>Escucho y obedezco.<br>¿Cómo puedo ayudarte?",
+doctorVoice: "Hablar",
+doctorChat: "Chat"
     },
 
     ru: {
@@ -1290,7 +1556,10 @@ const automationTranslations = {
         ctaText: "Расскажите нам о своей компании и задачах, которые вы хотите улучшить. Мы поможем найти подходящее решение.",
         ctaButton: "Связаться с нами",
 
-        footerText: "© 2026 AIDoctorV · Автоматизация с ИИ и веб-разработка"
+        footerText: "© 2026 AIDoctorV · Автоматизация ИИ и веб-разработка",
+doctorWelcome: "Меня зовут <span>DoctorV</span>.<br>Cлушаю и повинуюсь.<br>Чем я могу вам помочь?",
+doctorVoice: "Голос",
+doctorChat: "Чат"
     }
 };
 
@@ -1306,14 +1575,127 @@ function applyAutomationLanguage() {
         const key = element.getAttribute("data-i18n");
 
         if (automationTranslations[language][key]) {
-            element.textContent = automationTranslations[language][key];
+            element.innerHTML = automationTranslations[language][key];
         }
     });
 }
 
 applyAutomationLanguage();
 </script>
+<script>
+(() => {
+    const doctorV = document.getElementById("doctorv-container");
+    const overlay = document.getElementById("doctorv-overlay");
+    const video = document.getElementById("doctorv-intro-video");
+    const welcome = document.getElementById("doctorv-welcome");
+    const chatWindow = document.getElementById("doctorv-chat-window");
+    const chatButton = document.getElementById("doctorv-chat-button");
+    const voiceButton = document.getElementById("doctorv-voice");
+    const closeButton = document.getElementById("doctorv-close");
+    const bubble = document.getElementById("doctorv-bubble");
 
+    const audioFiles = {
+        en: "https://raw.githubusercontent.com/AIDoctorV/aidocctor-website/main/English.mp3",
+        es: "https://raw.githubusercontent.com/AIDoctorV/aidocctor-website/main/Spanish.mp3",
+        ru: "https://raw.githubusercontent.com/AIDoctorV/aidocctor-website/main/Russian.mp3"
+    };
+
+    doctorV.addEventListener("click", (event) => {
+        if (event.target.closest("button")) return;
+        if (doctorV.classList.contains("active")) return;
+
+        const language = localStorage.getItem("siteLanguage") || "en";
+
+        doctorV.classList.add("active");
+        overlay.classList.add("active");
+        chatWindow.style.display = "none";
+        welcome.style.display = "";
+
+        video.play().catch(() => {});
+
+        if (window.doctorVAudio) {
+            window.doctorVAudio.pause();
+            window.doctorVAudio.currentTime = 0;
+        }
+
+        window.doctorVAudio = new Audio(audioFiles[language] || audioFiles.en);
+        window.doctorVAudio.play().catch(() => {});
+
+        bubble.classList.remove("show");
+    });
+
+    closeButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+
+        doctorV.classList.remove("active");
+        overlay.classList.remove("active");
+
+        chatWindow.style.display = "none";
+        welcome.style.display = "";
+
+        video.pause();
+        video.currentTime = 0;
+
+        if (window.doctorVAudio) {
+            window.doctorVAudio.pause();
+            window.doctorVAudio.currentTime = 0;
+        }
+    });
+
+    chatButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        welcome.style.display = "none";
+        chatWindow.style.display = "block";
+    });
+
+    chatWindow.addEventListener("click", (event) => {
+        event.stopPropagation();
+    });
+
+    voiceButton.addEventListener("click", async (event) => {
+        event.stopPropagation();
+
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                audio: true
+            });
+
+            stream.getTracks().forEach(track => track.stop());
+            alert("Microphone permission granted.");
+        } catch (error) {
+            alert("Microphone access was not granted.");
+        }
+    });
+
+    const messages = {
+        en: ["Need help!", "I'm here!", "Ask me anything!"],
+        es: ["¿Necesitas ayuda?", "¡Estoy aquí!", "¡Pregúntame!"],
+        ru: ["Нужна помощь?", "Я здесь!", "Спрашивайте!"]
+    };
+
+    let messageIndex = 0;
+
+    function showDoctorVMessage() {
+        if (doctorV.classList.contains("active")) return;
+
+        const language = localStorage.getItem("siteLanguage") || "en";
+        const currentMessages = messages[language] || messages.en;
+
+        bubble.textContent = currentMessages[
+            messageIndex % currentMessages.length
+        ];
+
+        messageIndex++;
+        bubble.classList.add("show");
+
+        setTimeout(() => {
+            bubble.classList.remove("show");
+        }, 3500);
+    }
+
+    setInterval(showDoctorVMessage, 6000);
+})();
+</script>
 </body>
 </html>
 ```
