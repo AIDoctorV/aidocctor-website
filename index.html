@@ -1071,6 +1071,12 @@ doctorChat: 'Чат'
     },
 };
 
+const doctorVoiceMessages = {
+    en: "My name is DoctorV. I Listen and Obey. How can I help you? Please select below how you would like to communicate with me.",
+    es: "Soy DoctorV. Escucho y Obedezco. ¿Cómo puedo ayudarte? Selecciona abajo el modo en que quieres comunicarte conmigo.",
+    ru: "Я DoctorV. Слушаю и повинуюсь. Чем я могу вам помочь? Выберите ниже удобный для вас способ общения со мной."
+};
+
 function changeLanguage(lang) {
     if (!translations[lang]) return;
 
@@ -1082,8 +1088,6 @@ function changeLanguage(lang) {
         element.innerHTML = translations[lang][key];
     });
 }
-
-
 
 </script>
 
@@ -1176,6 +1180,22 @@ moveDoctorV();
 });
         doctorV.addEventListener("click", function() {
     doctorVActive = true;
+            const language = localStorage.getItem("siteLanguage") || "en";
+const message = doctorVoiceMessages[language];
+
+if ("speechSynthesis" in window && message) {
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = language === "ru" ? "ru-RU" :
+                  language === "es" ? "es-ES" : "en-US";
+
+    speech.rate = 0.92;
+    speech.pitch = 0.9;
+
+    window.speechSynthesis.speak(speech);
+}
             document.getElementById("doctorv-welcome").style.display = "";
 
     if (window.innerWidth <= 800) {
