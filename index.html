@@ -1186,7 +1186,9 @@ const message = doctorVoiceMessages[language];
 if ("speechSynthesis" in window && message) {
     window.speechSynthesis.cancel();
 
-    const speech = new SpeechSynthesisUtterance(message);
+    const speechMessage = message.replace(/\. /g, "... ");
+const speech = new SpeechSynthesisUtterance(speechMessage);
+speech.text = speechMessage;
 
     speech.lang = language === "ru" ? "ru-RU" :
                   language === "es" ? "es-ES" : "en-US";
