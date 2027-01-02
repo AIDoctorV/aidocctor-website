@@ -474,12 +474,12 @@ footer {
 }
 
 #doctorv-container.active {
-    width: 280px;
+    width: 420px;
     left: 50%;
- top: calc(50% - 1cm);
+    top: 20px;
     right: auto;
     bottom: auto;
-    transform: translate(-50%, -50%) scale(1.15);
+    transform: translateX(-50%);
 }
 
 #doctorv-overlay {
@@ -541,12 +541,13 @@ footer {
 
 #doctorv-actions {
     display: none;
-    position: absolute;
-    left: 50%;
-    top: 56%;
-    transform: translateX(-50%);
-    width: 260px;
-    gap: 10px;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    gap: 12px;
+    margin: 12px auto 0;
 }
 
 #doctorv-container.active #doctorv-actions {
@@ -576,12 +577,13 @@ footer {
 
 #doctorv-container.active #doctorv-welcome {
     display: block;
-    position: absolute;
-    left: 50%;
-    top: 66%;
-    transform: translateX(-50%);
-    width: 260px;
-    max-width: 90vw;
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px auto 0;
     background: rgba(5, 20, 45, 0.25);
     border: 4px solid #168bff;
     border-radius: 15px;
